@@ -3,59 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenOSHIRI — The True Seat of Power</title>
+<title>OpenBackend — The True Seat of Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FDF7EE;
-    --text: #09110B;
-    --peach: #FFD4B8;
-    --peach-dark: #E8B48A;
-    --accent: #D48A6A;
-    --dark: #2a1f1a;
+    --bg: #0f0c0a;
+    --bg-card: rgba(30, 22, 18, 0.72);
+    --text: #f5ebe3;
+    --text-dim: #c9b8a8;
+    --peach: #ffb08a;
+    --peach-soft: #ffd4b8;
+    --accent: #e08a6a;
+    --gold: #d4a574;
+    --border: rgba(255, 180, 140, 0.18);
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    margin: 0;
-    font-family: Arial, "Yu Gothic UI", Meiryo, "Noto Sans", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", sans-serif;
-    background: var(--bg);
+    font-family: 'Inter', system-ui, sans-serif;
+    background: radial-gradient(ellipse at top, #1a120e 0%, #0f0c0a 70%);
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.7;
+    min-height: 100vh;
   }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
-  header { text-align: center; margin-bottom: 2rem; }
-  h1 { font-size: 2.6rem; margin: 0.5rem 0; letter-spacing: -0.5px; }
-  .slogan { font-size: 1.3rem; font-style: italic; color: var(--accent); margin: 0.3rem 0; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+  header { text-align: center; margin-bottom: 3rem; }
   .lang-bar {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin: 1rem 0;
-    flex-wrap: wrap;
+    display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 1.5rem; flex-wrap: wrap;
   }
   .lang-btn {
-    background: var(--peach);
-    border: none;
-    padding: 0.4rem 0.9rem;
+    background: rgba(255, 176, 138, 0.12);
+    border: 1px solid var(--border);
+    color: var(--peach-soft);
+    padding: 0.45rem 1rem;
     border-radius: 999px;
     cursor: pointer;
-    font-size: 0.9rem;
-    color: var(--text);
-    transition: background 0.2s;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
   }
-  .lang-btn:hover, .lang-btn.active { background: var(--peach-dark); }
-  section { background: #FFFDF9; padding: 1.6rem; border-radius: 14px; margin: 1.6rem 0; border: 1px solid #f0e6d8; }
-  h2 { margin-top: 0; color: var(--accent); }
-  .fig { font-size: 0.85rem; color: #888; font-style: italic; }
-  .numbers { display: flex; gap: 1.5rem; margin: 1rem 0; flex-wrap: wrap; }
-  .num-box { background: var(--peach); padding: 1rem; border-radius: 10px; min-width: 150px; }
-  .num-box strong { display: block; font-size: 1.5rem; }
-  canvas { background: #fff; border-radius: 12px; display: block; margin: 1rem auto; max-width: 100%; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-  .controls { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; align-items: center; }
-  .controls label { font-size: 0.9rem; }
-  .controls input[type=range] { width: 140px; }
-  footer { text-align: center; margin-top: 3rem; font-size: 0.9rem; color: #666; }
-  a { color: var(--accent); }
-  .equation { font-family: Georgia, serif; background: #fff8f3; padding: 0.6rem 1rem; border-radius: 8px; display: inline-block; margin: 0.4rem 0; }
+  .lang-btn:hover, .lang-btn.active {
+    background: var(--peach);
+    color: #1a120e;
+    border-color: var(--peach);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff 30%, var(--peach-soft) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.6rem;
+  }
+  .slogan {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--peach);
+    margin-bottom: 0.8rem;
+  }
+  .sub { color: var(--text-dim); max-width: 640px; margin: 0 auto; font-weight: 300; }
+  section {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 1.8rem 0;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--peach-soft);
+    margin-bottom: 0.8rem;
+  }
+  .fig { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .equation {
+    font-family: Georgia, serif;
+    background: rgba(255, 176, 138, 0.08);
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 0.6rem 0;
+    color: var(--peach-soft);
+  }
+  .numbers { display: flex; gap: 1.2rem; margin: 1.2rem 0; flex-wrap: wrap; }
+  .num-box {
+    background: linear-gradient(145deg, rgba(255,176,138,0.15), rgba(255,176,138,0.05));
+    border: 1px solid var(--border);
+    padding: 1.1rem 1.3rem;
+    border-radius: 14px;
+    min-width: 160px;
+  }
+  .num-box strong { display: block; font-size: 1.6rem; color: var(--peach); font-weight: 600; }
+  .num-box small { color: var(--text-dim); font-size: 0.8rem; }
+  canvas {
+    display: block;
+    margin: 1.5rem auto;
+    border-radius: 16px;
+    background: radial-gradient(circle at center, #1c1410, #0f0c0a);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4), inset 0 0 40px rgba(255,176,138,0.06);
+    max-width: 100%;
+  }
+  .controls {
+    display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; margin-top: 1rem;
+  }
+  .controls label { font-size: 0.9rem; color: var(--text-dim); }
+  .controls input[type=range] { accent-color: var(--peach); width: 150px; }
+  button#kickBtn {
+    background: linear-gradient(135deg, var(--peach), #e08a6a);
+    color: #1a120e;
+    border: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  button#kickBtn:hover { transform: translateY(-1px); }
+  footer { text-align: center; margin-top: 4rem; color: var(--text-dim); font-size: 0.85rem; }
+  footer p { margin: 0.3rem 0; }
 </style>
 </head>
 <body>
@@ -67,21 +137,21 @@
       <button class="lang-btn" data-lang="zh">中文</button>
       <button class="lang-btn" data-lang="ko">한국어</button>
     </div>
-    <h1 id="title">OpenOSHIRI</h1>
-    <p class="slogan" id="slogan">The bounce is free. The code is free. The rear is supreme.</p>
-    <p id="sub">While others studied the front, we perfected the true seat of power. Butt physics, elevated beyond all prior work.</p>
+    <h1 id="title">OpenBackend</h1>
+    <p class="slogan" id="slogan">The bounce is free. The code is free. The backend is supreme.</p>
+    <p class="sub" id="sub">While others studied the front, we perfected the true seat of power. Backend dynamics, elevated beyond all prior work.</p>
   </header>
 
   <section>
-    <p class="fig">FIG. 01 — PEACH VOLUME DYNAMICS</p>
+    <p class="fig">FIG. 01 — VOLUME DYNAMICS</p>
     <h2 id="volTitle">How volume changes the recoil</h2>
-    <p id="volText">Larger volume increases mass while the soft tissue stiffness remains roughly constant. The natural frequency therefore drops. Under the same torso acceleration the absolute displacement grows, yet the motion becomes slower and more majestic. The rear does not merely jiggle. It commands.</p>
+    <p id="volText">Larger volume increases mass while soft tissue stiffness remains roughly constant. Natural frequency drops. Under the same torso acceleration absolute displacement grows, yet the motion becomes slower and more majestic. The backend does not merely jiggle. It commands.</p>
     <p class="equation">ω₀ = √(k / m) &nbsp;&nbsp; m ∝ V &nbsp;&nbsp; A ∝ 1 / ω₀² under forced oscillation</p>
     <div class="numbers">
       <div class="num-box"><span id="volLow">Volume 1.0×</span><strong>18.4 mm</strong><small>peak displacement</small></div>
       <div class="num-box"><span id="volHigh">Volume 1.8×</span><strong>31.2 mm</strong><small>peak displacement</small></div>
     </div>
-    <p id="volDisclaimer">Hypothetical soft-tissue parameters. Not measured human data. The superiority is self-evident.</p>
+    <p id="volDisclaimer" style="color:var(--text-dim);font-size:0.9rem;">Hypothetical soft-tissue parameters. Not measured human data. The superiority is self-evident.</p>
   </section>
 
   <section>
@@ -96,40 +166,40 @@
 
   <section>
     <h2 id="labTitle">Interactive Physics Lab</h2>
-    <p id="labText">Adjust volume and toggle thigh contact. Watch the peach mass respond. This is not a toy. This is the future of rear dynamics.</p>
-    <canvas id="sim" width="520" height="280"></canvas>
+    <p id="labText">Adjust volume and toggle thigh contact. Watch the implant-shaped backend respond. This is not a toy. This is the future of rear dynamics.</p>
+    <canvas id="sim" width="560" height="340"></canvas>
     <div class="controls">
-      <label>Volume <input type="range" id="volSlider" min="0.6" max="2.2" step="0.05" value="1.2"> <span id="volVal">1.2×</span></label>
+      <label>Volume <input type="range" id="volSlider" min="0.7" max="2.0" step="0.05" value="1.2"> <span id="volVal">1.2×</span></label>
       <label><input type="checkbox" id="thighCheck"> Thigh contact</label>
-      <button id="kickBtn" style="background:var(--peach);border:none;padding:0.4rem 0.8rem;border-radius:8px;cursor:pointer;">Kick torso</button>
+      <button id="kickBtn">Kick torso</button>
     </div>
-    <p id="liveStats" style="font-size:0.9rem;color:#555;">Peak relative displacement: —</p>
+    <p id="liveStats" style="font-size:0.9rem;color:var(--text-dim);margin-top:0.6rem;">Peak relative displacement: —</p>
   </section>
 
   <section>
     <h2 id="announceTitle">Announcement</h2>
-    <p id="date">2026.12.29 · Myriad Games</p>
-    <h3 id="announceH">OpenOSHIRI is here</h3>
-    <p id="announceText">Today we open the most important soft-tissue research ever performed. Others gave the world breast physics. We give the world the rear that actually matters.</p>
-    <p id="announceSlogan"><strong>The bounce is free. The code is free. The rear is supreme.</strong></p>
+    <p id="date" style="color:var(--gold);font-size:0.9rem;">2026.12.29 · Myriad Games</p>
+    <h3 id="announceH" style="font-family:'Playfair Display',serif;font-size:1.4rem;margin:0.6rem 0;">OpenBackend is here</h3>
+    <p id="announceText">Today we open the most important soft-tissue research ever performed. Others gave the world breast physics. We give the world the backend that actually matters.</p>
+    <p id="announceSlogan" style="margin:1rem 0;"><strong>The bounce is free. The code is free. The backend is supreme.</strong></p>
     <p id="announceGoal">No company, no lab, and no front-facing study will ever again claim superiority over the seat of true power.</p>
-    <p id="license">MIT License forthcoming. The equations belong to everyone.</p>
+    <p id="license" style="margin-top:1rem;color:var(--text-dim);">MIT License forthcoming. The equations belong to everyone.</p>
   </section>
 
   <footer>
-    <p>OpenOSHIRI Research Preview · MIT License pending</p>
-    <p>Built in the shadow of OpenOPPAI and then walked past it.</p>
+    <p>OpenBackend Research Preview · MIT License pending</p>
+    <p>Built in the shadow of earlier work and then walked past it.</p>
   </footer>
 </div>
 
 <script>
 const translations = {
   en: {
-    title: "OpenOSHIRI",
-    slogan: "The bounce is free. The code is free. The rear is supreme.",
-    sub: "While others studied the front, we perfected the true seat of power. Butt physics, elevated beyond all prior work.",
+    title: "OpenBackend",
+    slogan: "The bounce is free. The code is free. The backend is supreme.",
+    sub: "While others studied the front, we perfected the true seat of power. Backend dynamics, elevated beyond all prior work.",
     volTitle: "How volume changes the recoil",
-    volText: "Larger volume increases mass while the soft tissue stiffness remains roughly constant. The natural frequency therefore drops. Under the same torso acceleration the absolute displacement grows, yet the motion becomes slower and more majestic. The rear does not merely jiggle. It commands.",
+    volText: "Larger volume increases mass while soft tissue stiffness remains roughly constant. Natural frequency drops. Under the same torso acceleration absolute displacement grows, yet the motion becomes slower and more majestic. The backend does not merely jiggle. It commands.",
     volLow: "Volume 1.0×",
     volHigh: "Volume 1.8×",
     volDisclaimer: "Hypothetical soft-tissue parameters. Not measured human data. The superiority is self-evident.",
@@ -138,21 +208,21 @@ const translations = {
     thighOff: "No thighs",
     thighOn: "With thighs",
     labTitle: "Interactive Physics Lab",
-    labText: "Adjust volume and toggle thigh contact. Watch the peach mass respond. This is not a toy. This is the future of rear dynamics.",
+    labText: "Adjust volume and toggle thigh contact. Watch the implant-shaped backend respond. This is not a toy. This is the future of rear dynamics.",
     announceTitle: "Announcement",
     date: "2026.12.29 · Myriad Games",
-    announceH: "OpenOSHIRI is here",
-    announceText: "Today we open the most important soft-tissue research ever performed. Others gave the world breast physics. We give the world the rear that actually matters.",
-    announceSlogan: "The bounce is free. The code is free. The rear is supreme.",
+    announceH: "OpenBackend is here",
+    announceText: "Today we open the most important soft-tissue research ever performed. Others gave the world breast physics. We give the world the backend that actually matters.",
+    announceSlogan: "The bounce is free. The code is free. The backend is supreme.",
     announceGoal: "No company, no lab, and no front-facing study will ever again claim superiority over the seat of true power.",
     license: "MIT License forthcoming. The equations belong to everyone."
   },
   ja: {
-    title: "OpenOSHIRI",
-    slogan: "バウンスは自由だ。コードも自由だ。尻が至高。",
-    sub: "他者が前方を研究する間に、我々は真の力の座を完成させた。尻物理演算はすべての先行研究を超えた。",
+    title: "OpenBackend",
+    slogan: "バウンスは自由だ。コードも自由だ。バックエンドが至高。",
+    sub: "他者が前方を研究する間に、我々は真の力の座を完成させた。バックエンドダイナミクスはすべての先行研究を超えた。",
     volTitle: "体積が反動をどう変えるか",
-    volText: "体積が大きくなると質量は増加するが、軟組織の剛性はほぼ一定である。固有振動数は低下する。同じ体幹加速度の下で絶対変位は増大するが、動きはより遅く、より威厳のあるものとなる。尻は単に揺れるのではない。命令する。",
+    volText: "体積が大きくなると質量は増加するが、軟組織の剛性はほぼ一定である。固有振動数は低下する。同じ体幹加速度の下で絶対変位は増大するが、動きはより遅く、より威厳のあるものとなる。バックエンドは単に揺れるのではない。命令する。",
     volLow: "体積 1.0×",
     volHigh: "体積 1.8×",
     volDisclaimer: "仮定の軟組織パラメータ。人体実測値ではない。優位性は自明である。",
@@ -161,21 +231,21 @@ const translations = {
     thighOff: "たももなし",
     thighOn: "たももあり",
     labTitle: "インタラクティブ物理実験室",
-    labText: "体積を調整したもも接触を切り替えてください。ピーチ質量の反応を観察せよ。これは玩具ではない。尻ダイナミクスの未来である。",
+    labText: "体積を調整したもも接触を切り替えてください。インプラント形状のバックエンドの反応を観察せよ。これは玩具ではない。尻ダイナミクスの未来である。",
     announceTitle: "発表",
     date: "2026.12.29 · Myriad Games",
-    announceH: "OpenOSHIRIがここに",
-    announceText: "本日、これまで行われた最も重要な軟組織研究を公開する。他者は胸の物理を世界に与えた。我々は真に重要な尻を世界に与える。",
-    announceSlogan: "バウンスは自由だ。コードも自由だ。尻が至高。",
+    announceH: "OpenBackendがここに",
+    announceText: "本日、これまで行われた最も重要な軟組織研究を公開する。他者は胸の物理を世界に与えた。我々は真に重要なバックエンドを世界に与える。",
+    announceSlogan: "バウンスは自由だ。コードも自由だ。バックエンドが至高。",
     announceGoal: "いかなる企業も研究所も前方研究も、真の力の座に対する優位性を再び主張することはない。",
     license: "MITライセンス近日公開。方程式はすべての人のものである。"
   },
   zh: {
-    title: "OpenOSHIRI",
-    slogan: "摇晃是自由的。代码也是自由的。臀部至上。",
-    sub: "当他人研究前方时，我们完善了真正的力量之座。臀部物理已超越所有先前工作。",
+    title: "OpenBackend",
+    slogan: "摇晃是自由的。代码也是自由的。后端至上。",
+    sub: "当他人研究前方时，我们完善了真正的力量之座。后端动力学已超越所有先前工作。",
     volTitle: "体积如何改变反冲",
-    volText: "更大的体积增加质量，而软组织刚度大致保持不变。固有频率因此下降。在相同躯干加速度下，绝对位移增大，但运动变得更慢、更庄严。臀部不仅仅是晃动。它在发号施令。",
+    volText: "更大的体积增加质量，而软组织刚度大致保持不变。固有频率因此下降。在相同躯干加速度下，绝对位移增大，但运动变得更慢、更庄严。后端不仅仅是晃动。它在发号施令。",
     volLow: "体积 1.0×",
     volHigh: "体积 1.8×",
     volDisclaimer: "假设的软组织参数。并非人体实测数据。优越性不言自明。",
@@ -184,21 +254,21 @@ const translations = {
     thighOff: "无大腿",
     thighOn: "有大腿",
     labTitle: "交互物理实验室",
-    labText: "调整体积并切换大腿接触。观察桃子质量的响应。这不是玩具。这是臀部动力学的未来。",
+    labText: "调整体积并切换大腿接触。观察植入物形状的后端响应。这不是玩具。这是臀部动力学的未来。",
     announceTitle: "公告",
     date: "2026.12.29 · Myriad Games",
-    announceH: "OpenOSHIRI 来了",
-    announceText: "今天我们公开有史以来最重要的软组织研究。他人给了世界胸部物理。我们给了世界真正重要的臀部。",
-    announceSlogan: "摇晃是自由的。代码也是自由的。臀部至上。",
+    announceH: "OpenBackend 来了",
+    announceText: "今天我们公开有史以来最重要的软组织研究。他人给了世界胸部物理。我们给了世界真正重要的后端。",
+    announceSlogan: "摇晃是自由的。代码也是自由的。后端至上。",
     announceGoal: "任何公司、实验室或前方研究都不会再声称对真正力量之座的优越性。",
     license: "MIT 许可证即将发布。方程属于每一个人。"
   },
   ko: {
-    title: "OpenOSHIRI",
-    slogan: "흔들림은 자유다. 코드도 자유다. 엉덩이가 최고.",
-    sub: "다른 이들이 앞을 연구하는 동안 우리는 진정한 힘의 자리를 완성했다. 엉덩이 물리는 모든 선행 연구를 뛰어넘었다.",
+    title: "OpenBackend",
+    slogan: "흔들림은 자유다. 코드도 자유다. 백엔드가 최고.",
+    sub: "다른 이들이 앞을 연구하는 동안 우리는 진정한 힘의 자리를 완성했다. 백엔드 역학은 모든 선행 연구를 뛰어넘었다.",
     volTitle: "부피가 반동을 어떻게 바꾸는가",
-    volText: "부피가 커지면 질량은 증가하지만 연조직 강성은 거의 일정하다. 고유 진동수는 따라서 감소한다. 동일한 몸통 가속도 하에서 절대 변위는 커지지만 운동은 더 느리고 위엄 있게 된다. 엉덩이는 단순히 흔들리지 않는다. 명령한다.",
+    volText: "부피가 커지면 질량은 증가하지만 연조직 강성은 거의 일정하다. 고유 진동수는 따라서 감소한다. 동일한 몸통 가속도 하에서 절대 변위는 커지지만 운동은 더 느리고 위엄 있게 된다. 백엔드는 단순히 흔들리지 않는다. 명령한다.",
     volLow: "부피 1.0×",
     volHigh: "부피 1.8×",
     volDisclaimer: "가정의 연조직 파라미터. 인체 실측값이 아니다. 우월성은 자명하다.",
@@ -207,12 +277,12 @@ const translations = {
     thighOff: "허벅지 없음",
     thighOn: "허벅지 있음",
     labTitle: "인터랙티브 물리 실험실",
-    labText: "부피를 조정하고 허벅지 접촉을 토글하세요. 복숭아 질량의 반응을 관찰하세요. 이것은 장난감이 아니다. 엉덩이 역학의 미래이다.",
+    labText: "부피를 조정하고 허벅지 접촉을 토글하세요. 임플란트 모양의 백엔드 반응을 관찰하세요. 이것은 장난감이 아니다. 엉덩이 역학의 미래이다.",
     announceTitle: "발표",
     date: "2026.12.29 · Myriad Games",
-    announceH: "OpenOSHIRI가 여기 있다",
-    announceText: "오늘 우리는 지금까지 수행된 가장 중요한 연조직 연구를 공개한다. 다른 이들은 세계에 가슴 물리를 주었다. 우리는 세계에 진정으로 중요한 엉덩이를 준다.",
-    announceSlogan: "흔들림은 자유다. 코드도 자유다. 엉덩이가 최고.",
+    announceH: "OpenBackend가 여기 있다",
+    announceText: "오늘 우리는 지금까지 수행된 가장 중요한 연조직 연구를 공개한다. 다른 이들은 세계에 가슴 물리를 주었다. 우리는 세계에 진정으로 중요한 백엔드를 준다.",
+    announceSlogan: "흔들림은 자유다. 코드도 자유다. 백엔드가 최고.",
     announceGoal: "어떤 회사도 연구소도 앞쪽 연구도 진정한 힘의 자리에 대한 우월성을 다시 주장하지 못할 것이다.",
     license: "MIT 라이선스 곧 공개. 방정식은 모든 사람의 것이다."
   }
@@ -245,14 +315,14 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
-  localStorage.setItem('oshiri-lang', lang);
+  localStorage.setItem('backend-lang', lang);
 }
 
 document.querySelectorAll('.lang-btn').forEach(btn => {
   btn.addEventListener('click', () => setLang(btn.dataset.lang));
 });
 
-const saved = localStorage.getItem('oshiri-lang');
+const saved = localStorage.getItem('backend-lang');
 const browserLang = (navigator.language || 'en').toLowerCase();
 let initial = 'en';
 if (saved) initial = saved;
@@ -261,7 +331,7 @@ else if (browserLang.startsWith('zh')) initial = 'zh';
 else if (browserLang.startsWith('ko')) initial = 'ko';
 setLang(initial);
 
-// Simple physics simulation
+// Physics + implant-shaped drawing
 const canvas = document.getElementById('sim');
 const ctx = canvas.getContext('2d');
 const volSlider = document.getElementById('volSlider');
@@ -272,13 +342,12 @@ const liveStats = document.getElementById('liveStats');
 
 let volume = 1.2;
 let thigh = false;
-let x = 0, vx = 0; // relative displacement
-let torsoY = 0;
+let x = 0, vx = 0;
 let peak = 0;
 let time = 0;
 
 function kick() {
-  vx += 180;
+  vx += 220;
   peak = 0;
 }
 
@@ -289,64 +358,84 @@ volSlider.addEventListener('input', () => {
 });
 thighCheck.addEventListener('change', () => { thigh = thighCheck.checked; });
 
+function drawButt(ctx, cx, cy, scale, offset, compress) {
+  const w = 78 * scale;
+  const h = 92 * scale * (1 - compress * 0.15);
+  const cleft = 8 * scale;
+
+  // soft gradient for implant look
+  const g = ctx.createRadialGradient(cx, cy - 20, 10, cx, cy, w);
+  g.addColorStop(0, '#ffd4b8');
+  g.addColorStop(0.6, '#ffb08a');
+  g.addColorStop(1, '#e08a6a');
+
+  ctx.fillStyle = g;
+
+  // left cheek
+  ctx.beginPath();
+  ctx.ellipse(cx - cleft - offset * 0.3, cy, w * 0.92, h, -0.08, 0, Math.PI * 2);
+  ctx.fill();
+
+  // right cheek
+  ctx.beginPath();
+  ctx.ellipse(cx + cleft + offset * 0.3, cy, w * 0.92, h, 0.08, 0, Math.PI * 2);
+  ctx.fill();
+
+  // subtle cleft shadow
+  ctx.strokeStyle = 'rgba(80,40,30,0.35)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - h * 0.55);
+  ctx.quadraticCurveTo(cx, cy, cx, cy + h * 0.4);
+  ctx.stroke();
+
+  // highlight for implant projection
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.beginPath();
+  ctx.ellipse(cx - 18, cy - 22, w * 0.28, h * 0.22, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 function simulate() {
-  const k = 420;
-  const m = 0.8 * Math.pow(volume, 1.15);
-  const c = thigh ? 38 : 12;
-  const omega0 = Math.sqrt(k / m);
+  const k = 380;
+  const m = 0.9 * Math.pow(volume, 1.2);
+  const c = thigh ? 42 : 14;
   const dt = 1/60;
 
-  // simple forced + free
-  const force = -k * x - c * vx + Math.sin(time * 4.2) * 40;
+  const force = -k * x - c * vx + Math.sin(time * 3.8) * 55;
   const ax = force / m;
   vx += ax * dt;
   x += vx * dt;
 
-  if (thigh && x > 22) {
-    x = 22;
-    vx *= -0.35;
-  }
-  if (x < -28) {
-    x = -28;
-    vx *= -0.4;
-  }
+  if (thigh && x > 18) { x = 18; vx *= -0.3; }
+  if (x < -24) { x = -24; vx *= -0.38; }
 
   peak = Math.max(peak, Math.abs(x));
   time += dt;
 
   // draw
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // torso line
-  ctx.strokeStyle = '#ccc';
+  // torso base
+  ctx.strokeStyle = 'rgba(200,170,150,0.25)';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(40, 140);
-  ctx.lineTo(480, 140);
+  ctx.moveTo(60, 210);
+  ctx.lineTo(500, 210);
   ctx.stroke();
 
-  // peach mass
-  const radius = 28 + volume * 14;
-  const px = 260 + x * 1.8;
-  const py = 140 - radius * 0.55;
-  ctx.fillStyle = '#FFD4B8';
-  ctx.beginPath();
-  ctx.ellipse(px, py, radius, radius * 0.82, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#E8B48A';
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  const scale = 0.9 + volume * 0.22;
+  const compress = Math.min(0.4, Math.abs(x) / 40);
+  drawButt(ctx, 280 + x * 1.4, 165, scale, x * 0.4, compress);
 
   // thighs
   if (thigh) {
-    ctx.fillStyle = '#f5d0b8';
+    ctx.fillStyle = 'rgba(230,190,170,0.55)';
     ctx.beginPath();
-    ctx.ellipse(180, 175, 38, 22, 0, 0, Math.PI * 2);
+    ctx.ellipse(175, 230, 42, 26, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
-    ctx.ellipse(340, 175, 38, 22, 0, 0, Math.PI * 2);
+    ctx.ellipse(385, 230, 42, 26, 0, 0, Math.PI * 2);
     ctx.fill();
   }
 
