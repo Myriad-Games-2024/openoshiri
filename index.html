@@ -1,0 +1,3096 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenKetsu: The True Seat of Power</title>
+<meta name="description" content="OpenKetsu Research Preview by Myriad Games. An open, interactive soft-tissue dynamics lab exploring volume scaling and unilateral thigh contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="dark"] {
+    --bg: #070504;
+    --bg-elevated: #100c09;
+    --bg-card: rgba(22, 16, 13, 0.92);
+    --bg-card-strong: #1d1511;
+    --bg-nav: rgba(7, 5, 4, 0.90);
+    --bg-subtle: rgba(255, 190, 152, 0.09);
+    --bg-input: rgba(255, 238, 224, 0.11);
+    --text: #fff9f5;
+    --text-dim: #e6d7cb;
+    --text-muted: #c2b0a2;
+    --peach: #ff9f70;
+    --peach-bright: #ffe6d6;
+    --peach-deep: #d96d3f;
+    --gold: #f0c078;
+    --mint: #6fe3b5;
+    --coral: #ff786b;
+    --series-1: #9ec5e6;
+    --btn-ink: #120905;
+    --border: rgba(255, 200, 168, 0.28);
+    --border-strong: rgba(255, 200, 168, 0.54);
+    --canvas-bg-a: #18110d;
+    --canvas-bg-b: #060403;
+    --canvas-grid: rgba(255, 214, 188, 0.11);
+    --canvas-axis: rgba(255, 214, 188, 0.44);
+    --shadow-card: 0 24px 56px rgba(0, 0, 0, 0.55);
+    --shadow-glow: 0 0 60px rgba(255, 159, 112, 0.16);
+    --font-sans: 'Inter', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'PingFang SC', 'Apple SD Gothic Neo', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Playfair Display', 'Hiragino Mincho ProN', 'Songti SC', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  [data-theme="paper"] {
+    --bg: #f5efe6;
+    --bg-elevated: #e8ded0;
+    --bg-card: rgba(255, 255, 255, 0.96);
+    --bg-card-strong: #ffffff;
+    --bg-nav: rgba(245, 239, 230, 0.94);
+    --bg-subtle: rgba(154, 54, 22, 0.08);
+    --bg-input: rgba(54, 32, 18, 0.11);
+    --text: #140c08;
+    --text-dim: #36241b;
+    --text-muted: #584338;
+    --peach: #ab3d18;
+    --peach-bright: #752309;
+    --peach-deep: #82270a;
+    --gold: #734b0c;
+    --mint: #125d42;
+    --coral: #9e2116;
+    --series-1: #2f4f68;
+    --btn-ink: #fffaf5;
+    --border: rgba(62, 38, 22, 0.28);
+    --border-strong: rgba(138, 48, 20, 0.52);
+    --canvas-bg-a: #ffffff;
+    --canvas-bg-b: #efe5d8;
+    --canvas-grid: rgba(58, 34, 18, 0.14);
+    --canvas-axis: rgba(58, 34, 18, 0.48);
+    --shadow-card: 0 18px 42px rgba(48, 28, 16, 0.13);
+    --shadow-glow: 0 0 40px rgba(171, 61, 24, 0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  /* Ambient backdrop */
+  .bg-ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.26;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  .bg-orb-1 {
+    width: 52vw; height: 52vw;
+    max-width: 720px; max-height: 720px;
+    top: -18%; left: 50%; transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(255, 165, 120, 0.24), transparent 70%);
+  }
+  .bg-orb-2 {
+    width: 38vw; height: 38vw;
+    max-width: 500px; max-height: 500px;
+    bottom: 6%; right: -8%;
+    background: radial-gradient(circle, rgba(217, 169, 115, 0.16), transparent 70%);
+    animation-duration: 28s;
+    animation-direction: alternate-reverse;
+  }
+  [data-theme="paper"] .bg-orb { opacity: 0.16; }
+  .bg-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 206, 178, 0.11) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.08) 65%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.08) 65%, transparent);
+  }
+  [data-theme="paper"] .bg-dots {
+    background-image: radial-gradient(rgba(82, 50, 30, 0.12) 1px, transparent 1px);
+  }
+  @keyframes drift {
+    from { transform: translate(-50%, 0) scale(1); }
+    to { transform: translate(-46%, 4%) scale(1.06); }
+  }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: var(--bg-nav);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.72rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    text-decoration: none;
+    color: var(--text);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.12rem;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+  .brand svg {
+    width: 28px;
+    height: 28px;
+    color: var(--peach);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--peach); }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .lang-bar {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.18rem;
+    gap: 0.15rem;
+  }
+  .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    padding: 0.3rem 0.68rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .lang-btn:hover { color: var(--text); }
+  .lang-btn.active {
+    background: var(--peach);
+    color: var(--btn-ink);
+    box-shadow: 0 2px 10px rgba(255, 159, 112, 0.32);
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .icon-btn:hover {
+    color: var(--peach);
+    border-color: var(--border-strong);
+  }
+  .icon-btn svg { width: 16px; height: 16px; }
+
+  /* Layout wrapper */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.2rem 1.4rem 5rem;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 3.4rem 0 2.6rem;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+  }
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--peach);
+    box-shadow: 0 0 0 0 rgba(255, 176, 138, 0.7);
+    animation: pulseRing 2.2s infinite;
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(255, 176, 138, 0.65); }
+    70% { box-shadow: 0 0 0 8px rgba(255, 176, 138, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 176, 138, 0); }
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 7vw, 5.1rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    background: linear-gradient(135deg, var(--text) 28%, var(--peach-bright) 68%, var(--peach) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.9rem;
+  }
+  .slogan {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.18rem, 2.5vw, 1.52rem);
+    color: var(--peach);
+    margin-bottom: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    color: var(--text-dim);
+    max-width: 630px;
+    margin: 0 auto 2rem;
+    font-size: 1.02rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.6rem;
+  }
+  .btn-primary, .btn-secondary, .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 12px;
+    padding: 0.68rem 1.32rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--peach) 0%, var(--peach-deep) 100%);
+    color: var(--btn-ink);
+    box-shadow: 0 8px 22px rgba(217, 109, 63, 0.32);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 12px 28px rgba(224, 128, 90, 0.36);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .btn-secondary:hover {
+    border-color: var(--peach);
+    color: var(--peach);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    background: var(--bg-subtle);
+    color: var(--peach-bright);
+    border-color: var(--border-strong);
+    padding: 0.46rem 0.88rem;
+    font-size: 0.8rem;
+    border-radius: 9px;
+  }
+  .btn-ghost:hover {
+    border-color: var(--peach);
+    background: rgba(255, 159, 112, 0.18);
+  }
+  [data-theme="paper"] .btn-ghost:hover {
+    background: rgba(171, 61, 24, 0.12);
+  }
+
+  /* Spec strip */
+  .spec-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .spec-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.85rem 0.9rem;
+    text-align: center;
+    backdrop-filter: blur(12px);
+  }
+  .spec-item strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.96rem;
+    color: var(--peach);
+    margin-bottom: 0.15rem;
+  }
+  .spec-item span {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* Card sections */
+  .panel {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.3rem;
+    margin: 2rem 0;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease, background-color 0.35s ease;
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+    pointer-events: none;
+  }
+  .panel-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    gap: 2.2rem;
+    align-items: center;
+  }
+  .panel-grid.reverse .grid-chart { order: -1; }
+
+  .fig {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.65rem;
+  }
+  .fig::before {
+    content: "";
+    width: 18px;
+    height: 1.5px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 3vw, 2.05rem);
+    line-height: 1.18;
+    color: var(--peach-bright);
+    margin-bottom: 0.9rem;
+    letter-spacing: -0.02em;
+  }
+  .prose {
+    color: var(--text-dim);
+    font-size: 0.96rem;
+    margin-bottom: 1.1rem;
+  }
+  .equation-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.25rem;
+    align-items: center;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.8rem 1.05rem;
+    margin: 1rem 0 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--peach-bright);
+  }
+  .equation-box span { white-space: nowrap; }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.1rem 0 1rem;
+  }
+  .numbers.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .num-box {
+    background: linear-gradient(155deg, rgba(255, 165, 120, 0.15), rgba(255, 165, 120, 0.04));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.9rem 0.95rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-sans);
+    color: inherit;
+    width: 100%;
+  }
+  .num-box:hover {
+    border-color: var(--peach);
+    transform: translateY(-2px);
+  }
+  [data-theme="paper"] .num-box {
+    background: linear-gradient(155deg, rgba(171, 61, 24, 0.09), rgba(255, 255, 255, 0.92));
+  }
+  .num-box.static { cursor: default; }
+  .num-box.static:hover { transform: none; border-color: var(--border); }
+  .num-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-bottom: 0.25rem;
+  }
+  .num-tag {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    color: var(--gold);
+  }
+  .num-box strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.42rem;
+    font-weight: 600;
+    color: var(--peach);
+    line-height: 1.2;
+  }
+  .num-box.accent-mint strong { color: var(--mint); }
+  .num-box small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.73rem;
+    margin-top: 0.2rem;
+  }
+  .disclaimer {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+  }
+  .quick-try-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.95rem;
+  }
+
+  /* Interactive Plot Containers */
+  .chart-card {
+    background: linear-gradient(180deg, var(--canvas-bg-a), var(--canvas-bg-b));
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 1rem 1rem 0.75rem;
+    position: relative;
+    box-shadow: inset 0 0 36px rgba(255, 176, 138, 0.04);
+  }
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+  .chart-title {
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-size: 0.7rem;
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    color: var(--text-dim);
+  }
+  .swatch {
+    width: 10px;
+    height: 3px;
+    border-radius: 99px;
+    display: inline-block;
+  }
+  .chart-canvas {
+    display: block;
+    width: 100%;
+    height: 248px;
+    cursor: crosshair;
+  }
+  .chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--bg-card-strong);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 0.45rem 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    white-space: nowrap;
+    z-index: 5;
+  }
+  .chart-tooltip.visible { opacity: 1; }
+
+  /* Interactive Physics Lab */
+  .lab-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+  .lab-head-copy { max-width: 600px; }
+  .lab-head-copy .prose { margin-bottom: 0; }
+  .lab-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .pill-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    padding: 0.24rem;
+    border-radius: 12px;
+  }
+  .pill-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-family: var(--font-sans);
+    font-size: 0.79rem;
+    font-weight: 600;
+    padding: 0.38rem 0.78rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .pill-btn:hover { color: var(--text); }
+  .pill-btn.active {
+    background: var(--peach);
+    color: var(--btn-ink);
+    box-shadow: 0 2px 10px rgba(255, 159, 112, 0.3);
+  }
+  .tool-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .sim-stage {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: radial-gradient(circle at 50% 42%, var(--canvas-bg-a), var(--canvas-bg-b));
+    box-shadow: inset 0 0 60px rgba(255, 176, 138, 0.045);
+  }
+  #sim {
+    display: block;
+    width: 100%;
+    height: 390px;
+    touch-action: none;
+    cursor: grab;
+  }
+  #sim.dragging { cursor: grabbing; }
+  .stage-badge {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 500;
+    color: var(--text);
+    background: rgba(8, 5, 4, 0.84);
+    border: 1px solid var(--border-strong);
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+  }
+  [data-theme="paper"] .stage-badge { background: rgba(255, 255, 255, 0.94); }
+  .stage-hint {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    background: rgba(8, 5, 4, 0.82);
+    border: 1px solid var(--border-strong);
+    padding: 0.24rem 0.62rem;
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  [data-theme="paper"] .stage-hint { background: rgba(255, 255, 255, 0.94); }
+
+  /* Oscilloscope */
+  .scope-wrap {
+    margin-top: 0.85rem;
+    background: linear-gradient(180deg, var(--canvas-bg-a), var(--canvas-bg-b));
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 0.6rem 0.85rem 0.5rem;
+  }
+  .scope-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+  #scope {
+    display: block;
+    width: 100%;
+    height: 112px;
+  }
+
+  /* Telemetry bar */
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 0.9rem;
+  }
+  .tele-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.65rem 0.8rem;
+  }
+  .tele-card small {
+    display: block;
+    font-size: 0.69rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.14rem;
+  }
+  .tele-card strong {
+    font-family: var(--font-mono);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .tele-card.hi strong { color: var(--peach); }
+  .tele-card.mint strong { color: var(--mint); }
+
+  /* Lab Controls */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border);
+  }
+  .slider-ctrl {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+  }
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+  .slider-val {
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    color: var(--peach);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--peach);
+    border: 2px solid var(--bg-elevated);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: transform 0.14s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--peach);
+    border: 2px solid var(--bg-elevated);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .toggles-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-top: 1rem;
+  }
+  .switch-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: 0.79rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.38rem 0.78rem;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.18s ease;
+  }
+  .toggle-chip:hover { border-color: var(--border-strong); color: var(--text); }
+  .toggle-chip input { display: none; }
+  .toggle-chip .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  .toggle-chip.on {
+    border-color: var(--peach);
+    background: rgba(255, 159, 112, 0.20);
+    color: var(--peach-bright);
+  }
+  [data-theme="paper"] .toggle-chip.on {
+    background: rgba(171, 61, 24, 0.13);
+  }
+  .toggle-chip.on .dot {
+    background: var(--peach);
+    box-shadow: 0 0 8px rgba(255, 176, 138, 0.7);
+  }
+  .lab-action-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .kbd-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.1rem;
+    margin-top: 0.95rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.73rem;
+    color: var(--text-muted);
+  }
+  .kbd-bar span { display: inline-flex; align-items: center; gap: 0.32rem; }
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.12rem 0.42rem;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-input);
+    color: var(--text-dim);
+  }
+
+  /* Architecture / Equations strip */
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+  .arch-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.15rem 1.2rem;
+  }
+  .arch-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    color: var(--peach-bright);
+    margin-bottom: 0.45rem;
+  }
+  .arch-eq {
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    color: var(--peach-bright);
+    background: rgba(0, 0, 0, 0.42);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 0.48rem 0.68rem;
+    margin-bottom: 0.55rem;
+    overflow-x: auto;
+  }
+  [data-theme="paper"] .arch-eq { background: rgba(154, 54, 22, 0.07); }
+  .arch-card p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.56;
+  }
+
+  /* Announcement / Manifesto */
+  .manifesto-card {
+    border-color: var(--border-strong);
+    background: linear-gradient(155deg, rgba(255, 159, 112, 0.12) 0%, var(--bg-card) 52%);
+  }
+  [data-theme="paper"] .manifesto-card {
+    background: linear-gradient(155deg, rgba(171, 61, 24, 0.08) 0%, var(--bg-card) 52%);
+  }
+  .manifesto-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(111, 227, 181, 0.16);
+    border: 1px solid var(--mint);
+    color: var(--mint);
+  }
+  [data-theme="paper"] .badge {
+    background: rgba(18, 93, 66, 0.10);
+  }
+  .manifesto-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.2vw, 1.48rem);
+    color: var(--peach-bright);
+    border-left: 3px solid var(--peach);
+    padding: 0.4rem 0 0.4rem 1.2rem;
+    margin: 1.25rem 0;
+  }
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin: 1.35rem 0 1.4rem;
+  }
+  .road-step {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.8rem 0.95rem;
+  }
+  .road-step small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .road-step strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .road-step span {
+    font-size: 0.79rem;
+    color: var(--text-muted);
+  }
+  .manifesto-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+  }
+  .bibtex-panel {
+    margin-top: 1rem;
+    display: none;
+    background: rgba(0, 0, 0, 0.48);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  [data-theme="paper"] .bibtex-panel { background: rgba(154, 54, 22, 0.06); }
+  .bibtex-panel.open { display: block; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2.2rem 1rem 0.5rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3.2rem;
+    color: var(--text-muted);
+    font-size: 0.83rem;
+  }
+  footer p { margin: 0.25rem 0; }
+  footer .foot-mark {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 100;
+    background: var(--bg-card-strong);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-size: 0.83rem;
+    font-weight: 500;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+    transform: translateY(18px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast .t-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--peach); }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .bg-orb, .pulse-dot { animation: none; }
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .panel-grid { grid-template-columns: 1fr; }
+    .panel-grid.reverse .grid-chart { order: 0; }
+    .controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .telemetry { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .arch-grid, .roadmap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .numbers { grid-template-columns: 1fr; }
+    .panel { padding: 1.45rem; border-radius: 18px; }
+    #sim { height: 320px; }
+    .telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .controls-grid { grid-template-columns: 1fr; }
+    .stage-hint { display: none; }
+  }
+  @media print {
+    .topbar, .bg-ambient, .toast, .hero-cta, .quick-try-row, .kbd-bar { display: none !important; }
+    body { background: #fff; color: #111; }
+    .panel { break-inside: avoid; box-shadow: none; border-color: #ccc; background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-ambient" aria-hidden="true">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-dots"></div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 17c0-6.2 4.3-10 8.5-7.4 1.2.7 2 1.8 2.5 3.1.5-1.3 1.3-2.4 2.5-3.1C22.7 7 27 10.8 27 17c0 5.4-4.5 9-9 9-.9 0-1.5-.2-2-.6-.5.4-1.1.6-2 .6-4.5 0-9-3.6-9-9z"/>
+        <path d="M16 12.7v11" opacity="0.55"/>
+      </svg>
+      <span>OpenKetsu</span>
+    </a>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#volume" data-i18n="navVolume">Volume</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+      <a href="#lab" data-i18n="navLab">Physics Lab</a>
+      <a href="#model" data-i18n="navModel">Equations</a>
+      <a href="#manifesto" data-i18n="navManifesto">Manifesto</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-bar" id="langBar" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="ja" type="button">JA</button>
+        <button class="lang-btn" data-lang="zh" type="button">中文</button>
+        <button class="lang-btn" data-lang="ko" type="button">한국어</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">
+      <span class="pulse-dot"></span>
+      <span id="eyebrowText">Research Preview · v2.0 · MIT License Pending</span>
+    </div>
+    <h1 id="title">OpenKetsu</h1>
+    <p class="slogan" id="slogan">The bounce is free. The code is free. The backend is supreme.</p>
+    <p class="sub" id="sub">While entire studios spent decades refining front-facing dynamics, we turned around and solved the foundational problem. Posterior soft-tissue mechanics, rebuilt from first principles and open to all.</p>
+    <div class="hero-cta">
+      <a href="#lab" class="btn-primary" id="ctaLab">Launch Physics Lab</a>
+      <a href="#manifesto" class="btn-secondary" id="ctaManifesto">Read the Manifesto</a>
+    </div>
+    <div class="spec-strip">
+      <div class="spec-item"><strong id="spec1Val">240 Hz</strong><span id="spec1Lbl">RK4 Sub-Stepped Solver</span></div>
+      <div class="spec-item"><strong id="spec2Val">2 Views</strong><span id="spec2Lbl">Rear &amp; Sagittal Profile</span></div>
+      <div class="spec-item"><strong id="spec3Val">4 Locales</strong><span id="spec3Lbl">EN · JA · ZH · KO</span></div>
+      <div class="spec-item"><strong id="spec4Val">MIT</strong><span id="spec4Lbl">Open Equations</span></div>
+    </div>
+  </section>
+
+  <!-- FIG 01: VOLUME DYNAMICS -->
+  <section class="panel reveal" id="volume">
+    <div class="panel-grid">
+      <div>
+        <p class="fig" id="fig1Label">FIG. 01 · VOLUME DYNAMICS</p>
+        <h2 id="volTitle">How volume governs the recoil</h2>
+        <p class="prose" id="volText">Increasing volume raises effective mass while soft-tissue stiffness holds nearly constant. Natural frequency shifts downward, pushing the system closer to walking and jogging cadences. Under an identical 0.56 m/s impulse, absolute displacement climbs sharply, yet the return stroke grows slower, heavier, and unmistakably composed. The backend does not merely jiggle. It commands the room.</p>
+        <div class="equation-box">
+          <span>ω₀ = √(k / m)</span>
+          <span>m = m₀ · V<sup>1.2</sup></span>
+          <span>ζ = c / (2√(k·m))</span>
+        </div>
+        <div class="numbers">
+          <button type="button" class="num-box" data-preset-vol="1.0">
+            <span class="num-label"><span id="volLowLbl">Volume 1.0×</span><span class="num-tag">3.18 Hz</span></span>
+            <strong>19.9 mm</strong>
+            <small id="volLowSub">0.76 s settle · Try live →</small>
+          </button>
+          <button type="button" class="num-box" data-preset-vol="1.4">
+            <span class="num-label"><span id="volMidLbl">Volume 1.4×</span><span class="num-tag">2.60 Hz</span></span>
+            <strong>25.8 mm</strong>
+            <small id="volMidSub">1.27 s settle · Try live →</small>
+          </button>
+          <button type="button" class="num-box" data-preset-vol="1.8">
+            <span class="num-label"><span id="volHighLbl">Volume 1.8×</span><span class="num-tag">2.24 Hz</span></span>
+            <strong>31.1 mm</strong>
+            <small id="volHighSub">1.73 s settle · Try live →</small>
+          </button>
+        </div>
+        <p class="disclaimer" id="volDisclaimer">Hypothetical soft-tissue model (k = 360 N/m, m₀ = 0.90 kg, c = 9.0 N·s/m, v₀ = 0.56 m/s). Not measured human data. All figures match the live RK4 solver below.</p>
+      </div>
+      <div class="grid-chart">
+        <div class="chart-card">
+          <div class="chart-header">
+            <span class="chart-title" id="freqChartTitle">Forced Amplitude vs. Frequency (a₀ = 4.0 m/s²)</span>
+            <div class="legend">
+              <span class="legend-item"><i class="swatch" style="background:var(--series-1)"></i>1.0×</span>
+              <span class="legend-item"><i class="swatch" style="background:var(--gold)"></i>1.4×</span>
+              <span class="legend-item"><i class="swatch" style="background:var(--peach)"></i>1.8×</span>
+            </div>
+          </div>
+          <canvas id="freqChart" class="chart-canvas" aria-label="Frequency response curve"></canvas>
+          <div id="freqTooltip" class="chart-tooltip"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIG 02: THIGH CONTACT -->
+  <section class="panel reveal" id="contact">
+    <div class="panel-grid reverse">
+      <div>
+        <p class="fig" id="fig2Label">FIG. 02 · THIGH CONTACT CONSTRAINT</p>
+        <h2 id="thighTitle">How thigh contact tames the recoil</h2>
+        <p class="prose" id="thighText">The moment the posterior boundary meets the upper thigh, the system stops acting like a free spring. It becomes a unilateral constraint paired with aggressive contact damping. Peak overshoot drops by half, settling time collapses from 1.42 s to 0.24 s, and a crisp high-frequency secondary ripple propagates across the surface before fading away. Front-facing models never enjoyed this level of passive stabilization.</p>
+        <div class="numbers two-col">
+          <button type="button" class="num-box" data-preset-thigh="false">
+            <span class="num-label"><span id="thighOffLbl">No thighs (1.6×)</span><span class="num-tag">ζ = 0.19</span></span>
+            <strong>28.5 mm</strong>
+            <small id="thighOffSub">1.42 s settle · Test live →</small>
+          </button>
+          <button type="button" class="num-box accent-mint" data-preset-thigh="true">
+            <span class="num-label"><span id="thighOnLbl">With thighs (1.6×)</span><span class="num-tag">ζ = 0.78</span></span>
+            <strong>14.3 mm</strong>
+            <small id="thighOnSub">0.24 s settle · -49.8% peak →</small>
+          </button>
+        </div>
+        <div class="quick-try-row">
+          <button type="button" class="btn-ghost" id="compareThighBtn">Run Live A/B Comparison</button>
+        </div>
+        <p class="disclaimer" id="thighDisclaimer">Unilateral shelf engages at +12.0 mm with penalty stiffness kₜ = 2,800 N/m and extra viscous damping cₜ = 28.0 N·s/m. Impulse benchmark uses V = 1.6×, v₀ = 0.56 m/s.</p>
+      </div>
+      <div class="grid-chart">
+        <div class="chart-card">
+          <div class="chart-header">
+            <span class="chart-title" id="impChartTitle">Impulse Response Comparison (V = 1.6×)</span>
+            <div class="legend">
+              <span class="legend-item"><i class="swatch" style="background:var(--peach)"></i><span id="legFree">Free</span></span>
+              <span class="legend-item"><i class="swatch" style="background:var(--mint)"></i><span id="legThigh">Constrained</span></span>
+            </div>
+          </div>
+          <canvas id="impChart" class="chart-canvas" aria-label="Impulse response chart"></canvas>
+          <div id="impTooltip" class="chart-tooltip"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIG 03: INTERACTIVE PHYSICS LAB -->
+  <section class="panel reveal" id="lab">
+    <div class="lab-head">
+      <div class="lab-head-copy">
+        <p class="fig" id="fig3Label">FIG. 03 · INTERACTIVE PHYSICS LAB</p>
+        <h2 id="labTitle">Interactive Physics Lab</h2>
+        <p class="prose" id="labText">Drag the contour directly and flick it across the test rig, or pick a gait preset below. Capture an A/B reference curve, toggle the thigh shelf, switch to sagittal profile, or inspect live force vectors in real time.</p>
+      </div>
+      <div class="pill-group" id="viewSwitch" role="group" aria-label="Viewport angle">
+        <button type="button" class="pill-btn active" data-view="rear" id="viewRearBtn">Rear View</button>
+        <button type="button" class="pill-btn" data-view="side" id="viewSideBtn">Side Profile</button>
+      </div>
+    </div>
+
+    <div class="lab-toolbar">
+      <div class="pill-group" id="presetBar" role="group" aria-label="Motion presets">
+        <button type="button" class="pill-btn active" data-preset="impulse" id="preImpulse">Impulse</button>
+        <button type="button" class="pill-btn" data-preset="idle" id="preIdle">Idle</button>
+        <button type="button" class="pill-btn" data-preset="walk" id="preWalk">Walk</button>
+        <button type="button" class="pill-btn" data-preset="jog" id="preJog">Jog</button>
+        <button type="button" class="pill-btn" data-preset="hop" id="preHop">Hop</button>
+      </div>
+      <div class="tool-actions">
+        <button type="button" class="btn-ghost" id="pauseBtn">Pause</button>
+        <button type="button" class="btn-ghost" id="audioBtn">Audio: Off</button>
+        <button type="button" class="btn-ghost" id="exportBtn">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="sim-stage">
+      <canvas id="sim" aria-label="Interactive soft-tissue physics simulation"></canvas>
+      <div class="stage-badge" id="stageBadge">RK4 · 240 Hz · READY</div>
+      <div class="stage-hint" id="stageHint">Drag to pull &amp; flick · Click rig for impulse</div>
+    </div>
+
+    <div class="scope-wrap">
+      <div class="scope-head">
+        <span class="chart-title" id="scopeTitle">Live Displacement Trace x(t) [mm]</span>
+        <div class="legend">
+          <span class="legend-item"><i class="swatch" style="background:var(--peach)"></i><span id="scopeLegLive">Live</span></span>
+          <span class="legend-item"><i class="swatch" style="background:var(--gold)"></i><span id="scopeLegGhost">A/B Trace</span></span>
+          <span class="legend-item"><i class="swatch" style="background:var(--coral)"></i><span id="scopeLegWall">Contact (+12 mm)</span></span>
+        </div>
+      </div>
+      <canvas id="scope" aria-label="Real-time displacement oscilloscope"></canvas>
+    </div>
+
+    <div class="telemetry">
+      <div class="tele-card hi"><small id="telPeakLbl">Peak Disp.</small><strong id="telPeak">0.0 mm</strong></div>
+      <div class="tele-card"><small id="telLiveLbl">Live Offset</small><strong id="telLive">0.0 mm</strong></div>
+      <div class="tele-card"><small id="telFreqLbl">Natural Freq f₀</small><strong id="telFreq">2.90 Hz</strong></div>
+      <div class="tele-card mint"><small id="telZetaLbl">Damping Ratio ζ</small><strong id="telZeta">0.22</strong></div>
+      <div class="tele-card"><small id="telHitsLbl">Thigh Contacts</small><strong id="telHits">0</strong></div>
+    </div>
+
+    <div class="controls-grid">
+      <div class="slider-ctrl">
+        <div class="slider-top"><label for="volSlider" id="lblVol">Volume</label><span class="slider-val" id="volVal">1.20×</span></div>
+        <input type="range" id="volSlider" min="0.7" max="2.0" step="0.05" value="1.2">
+      </div>
+      <div class="slider-ctrl">
+        <div class="slider-top"><label for="stiffSlider" id="lblStiff">Stiffness k</label><span class="slider-val" id="stiffVal">360 N/m</span></div>
+        <input type="range" id="stiffSlider" min="180" max="700" step="10" value="360">
+      </div>
+      <div class="slider-ctrl">
+        <div class="slider-top"><label for="dampSlider" id="lblDamp">Base Damping c</label><span class="slider-val" id="dampVal">9.0</span></div>
+        <input type="range" id="dampSlider" min="4" max="28" step="0.5" value="9.0">
+      </div>
+      <div class="slider-ctrl">
+        <div class="slider-top"><label for="driveSlider" id="lblDrive">Drive Gain</label><span class="slider-val" id="driveVal">100%</span></div>
+        <input type="range" id="driveSlider" min="0" max="160" step="5" value="100">
+      </div>
+      <div class="slider-ctrl">
+        <div class="slider-top"><label for="speedSlider" id="lblSpeed">Time Scale</label><span class="slider-val" id="speedVal">1.00×</span></div>
+        <input type="range" id="speedSlider" min="0.25" max="1.5" step="0.05" value="1.0">
+      </div>
+    </div>
+
+    <div class="toggles-row">
+      <div class="switch-group">
+        <label class="toggle-chip" id="chipThigh"><input type="checkbox" id="thighCheck"><i class="dot"></i><span id="lblThigh">Thigh Contact</span></label>
+        <label class="toggle-chip on" id="chipVec"><input type="checkbox" id="vecCheck" checked><i class="dot"></i><span id="lblVec">Force Vectors</span></label>
+        <label class="toggle-chip" id="chipWire"><input type="checkbox" id="wireCheck"><i class="dot"></i><span id="lblWire">CAD Wireframe</span></label>
+        <label class="toggle-chip on" id="chipTrail"><input type="checkbox" id="trailCheck" checked><i class="dot"></i><span id="lblTrail">Motion Trail</span></label>
+      </div>
+      <div class="lab-action-btns">
+        <button type="button" class="btn-ghost" id="saveGhostBtn">Save A/B Trace</button>
+        <button type="button" class="btn-ghost" id="dropBtn">Drop Test</button>
+        <button type="button" class="btn-ghost" id="resetBtn">Reset</button>
+        <button type="button" class="btn-primary" id="kickBtn">Kick Torso</button>
+      </div>
+    </div>
+
+    <div class="kbd-bar">
+      <span><kbd>Space</kbd> <em id="kKick" style="font-style:normal">Kick</em></span>
+      <span><kbd>T</kbd> <em id="kThigh" style="font-style:normal">Thigh shelf</em></span>
+      <span><kbd>V</kbd> <em id="kView" style="font-style:normal">View angle</em></span>
+      <span><kbd>W</kbd> <em id="kWire" style="font-style:normal">Wireframe</em></span>
+      <span><kbd>P</kbd> <em id="kPause" style="font-style:normal">Pause</em></span>
+      <span><kbd>R</kbd> <em id="kReset" style="font-style:normal">Reset</em></span>
+    </div>
+  </section>
+
+  <!-- MODEL EQUATIONS -->
+  <section class="panel reveal" id="model">
+    <p class="fig" id="fig4Label">APPENDIX · SOLVER ARCHITECTURE</p>
+    <h2 id="modelTitle">Beneath the bounce: exact equations</h2>
+    <p class="prose" id="modelSub">Every pixel in the viewport follows a deterministic 2nd-order differential equation integrated with 4th-order Runge-Kutta sub-stepping, paired with secondary lateral coupling and a damped contact ripple mode.</p>
+    <div class="arch-grid">
+      <div class="arch-card">
+        <h3 id="arch1Title">1. Governing Dynamics</h3>
+        <div class="arch-eq">m·x″ + c·x′ + k·x = F_drive(t) + F_contact</div>
+        <p id="arch1Desc">Volume scales effective mass nonlinearly as m = 0.90 · V^1.2 kg while tissue stiffness k defaults to 360 N/m. Area-preserving deformation couples longitudinal compression with transverse bulge.</p>
+      </div>
+      <div class="arch-card">
+        <h3 id="arch2Title">2. Unilateral Thigh Shelf</h3>
+        <div class="arch-eq">if x &gt; 12 mm: F_c = -kₜ(x - 12) - cₜ·max(0, x′)</div>
+        <p id="arch2Desc">When the shelf activates, penalty stiffness kₜ = 2,800 N/m arrests excess deflection and injects a damped 14 Hz surface ripple mode that simulates crisp secondary soft-tissue settling.</p>
+      </div>
+      <div class="arch-card">
+        <h3 id="arch3Title">3. Twin-Lobe Phase Coupling</h3>
+        <div class="arch-eq">x_L, x_R = x ± δ(t), Δk_couple = 0.35·k</div>
+        <p id="arch3Desc">Left and right lobes carry subtle anti-phase lag under lateral drags and asymmetric walking gaits, keeping the silhouette natural and responsive without rigid sliding.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANNOUNCEMENT / MANIFESTO -->
+  <section class="panel manifesto-card reveal" id="manifesto">
+    <div class="manifesto-meta">
+      <span id="date">2026.12.29 · Myriad Games</span>
+      <span class="badge" id="statusBadge">MIT Release Incoming</span>
+    </div>
+    <h2 id="announceH">OpenKetsu is here</h2>
+    <p class="prose" id="announceText">Today we publish the most overdue soft-tissue research preview in interactive entertainment. Generations of engineers gave the world elaborate breast physics. We give the world the backend that quietly carried every animation rig all along.</p>
+    <blockquote class="manifesto-quote" id="announceSlogan">The bounce is free. The code is free. The backend is supreme.</blockquote>
+    <p class="prose" id="announceGoal">No proprietary engine, no secret research lab, and no front-facing paper will ever again eclipse the true seat of power.</p>
+
+    <div class="roadmap">
+      <div class="road-step"><small id="rm1Tag">Phase 01 · Live</small><strong id="rm1Title">Analytical Preview</strong><span id="rm1Desc">Interactive 240 Hz RK4 solver with rear &amp; sagittal diagnostics.</span></div>
+      <div class="road-step"><small id="rm2Tag">Phase 02 · Q1 2027</small><strong id="rm2Title">Soft-Body WebGPU Mesh</strong><span id="rm2Desc">Finite-element skinning with real-time garment collision.</span></div>
+      <div class="road-step"><small id="rm3Tag">Phase 03 · Open</small><strong id="rm3Title">MIT Reference Library</strong><span id="rm3Desc">Zero-dependency C++, Unity, Godot, and Unreal plugins.</span></div>
+    </div>
+
+    <div class="manifesto-actions">
+      <button type="button" class="btn-primary" id="copyBibBtn">Copy BibTeX Citation</button>
+      <button type="button" class="btn-secondary" id="toggleBibBtn">Show BibTeX</button>
+      <a href="#lab" class="btn-ghost" id="backToLabBtn">Return to Lab ↑</a>
+    </div>
+    <pre class="bibtex-panel" id="bibtexPanel">@misc{openketsu2026,
+  title  = {OpenKetsu: Posterior Soft-Tissue Dynamics and Unilateral Thigh Contact},
+  author = {Myriad Games},
+  year   = {2026},
+  month  = {dec},
+  note   = {Interactive Research Preview v2.0, MIT License pending}
+}</pre>
+    <p class="disclaimer" id="license" style="margin-top:1rem;">MIT License forthcoming. The equations belong to everyone.</p>
+  </section>
+
+  <footer>
+    <p class="foot-mark" id="footMark">OpenKetsu Research Preview · Myriad Games</p>
+    <p id="footSub">Built in the shadow of earlier front-facing work, and then briskly walked past it.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="t-dot"></span><span id="toastText"></span></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // Core physical constants (shared across charts and live RK4 solver)
+  const PHYS = {
+    m0: 0.90,            // kg at Volume 1.0x
+    kDefault: 360,       // N/m
+    cBaseDefault: 9.0,   // N*s/m
+    cThighExtra: 28.0,   // N*s/m additional contact damping
+    thighWall: 12.0,     // mm unilateral contact threshold (+y downward / forward into thigh)
+    kThigh: 2800.0,      // N/m penalty stiffness
+    cThighWall: 38.0,    // N*s/m wall impact damper
+    backWall: -38.0,     // mm pelvic backstop
+    kBack: 1800.0,
+    cBack: 26.0,
+    kickVel: 560.0       // mm/s (0.56 m/s) standardized impulse
+  };
+
+  // Complete 4-language dictionary (exact key parity across en, ja, zh, ko)
+  const I18N = {
+    en: {
+      pageTitle: "OpenKetsu: The True Seat of Power",
+      navVolume: "Volume", navContact: "Contact", navLab: "Physics Lab", navModel: "Equations", navManifesto: "Manifesto",
+      eyebrowText: "Research Preview · v2.0 · MIT License Pending",
+      title: "OpenKetsu",
+      slogan: "The bounce is free. The code is free. The backend is supreme.",
+      sub: "While entire studios spent decades refining front-facing dynamics, we turned around and solved the foundational problem. Posterior soft-tissue mechanics, rebuilt from first principles and open to all.",
+      ctaLab: "Launch Physics Lab", ctaManifesto: "Read the Manifesto",
+      spec1Val: "240 Hz", spec1Lbl: "RK4 Sub-Stepped Solver",
+      spec2Val: "2 Views", spec2Lbl: "Rear & Sagittal Profile",
+      spec3Val: "4 Locales", spec3Lbl: "EN · JA · ZH · KO",
+      spec4Val: "MIT", spec4Lbl: "Open Equations",
+      fig1Label: "FIG. 01 · VOLUME DYNAMICS",
+      volTitle: "How volume governs the recoil",
+      volText: "Increasing volume raises effective mass while soft-tissue stiffness holds nearly constant. Natural frequency shifts downward, pushing the system closer to walking and jogging cadences. Under an identical 0.56 m/s impulse, absolute displacement climbs sharply, yet the return stroke grows slower, heavier, and unmistakably composed. The backend does not merely jiggle. It commands the room.",
+      volLowLbl: "Volume 1.0×", volLowSub: "0.76 s settle · Try live →",
+      volMidLbl: "Volume 1.4×", volMidSub: "1.27 s settle · Try live →",
+      volHighLbl: "Volume 1.8×", volHighSub: "1.73 s settle · Try live →",
+      volDisclaimer: "Hypothetical soft-tissue model (k = 360 N/m, m₀ = 0.90 kg, c = 9.0 N·s/m, v₀ = 0.56 m/s). Not measured human data. All figures match the live RK4 solver below.",
+      freqChartTitle: "Forced Amplitude vs. Frequency (a₀ = 4.0 m/s²)",
+      fig2Label: "FIG. 02 · THIGH CONTACT CONSTRAINT",
+      thighTitle: "How thigh contact tames the recoil",
+      thighText: "The moment the posterior boundary meets the upper thigh, the system stops acting like a free spring. It becomes a unilateral constraint paired with aggressive contact damping. Peak overshoot drops by half, settling time collapses from 1.42 s to 0.24 s, and a crisp high-frequency secondary ripple propagates across the surface before fading away. Front-facing models never enjoyed this level of passive stabilization.",
+      thighOffLbl: "No thighs (1.6×)", thighOffSub: "1.42 s settle · Test live →",
+      thighOnLbl: "With thighs (1.6×)", thighOnSub: "0.24 s settle · -49.8% peak →",
+      compareThighBtn: "Run Live A/B Comparison",
+      thighDisclaimer: "Unilateral shelf engages at +12.0 mm with penalty stiffness kₜ = 2,800 N/m and extra viscous damping cₜ = 28.0 N·s/m. Impulse benchmark uses V = 1.6×, v₀ = 0.56 m/s.",
+      impChartTitle: "Impulse Response Comparison (V = 1.6×)",
+      legFree: "Free", legThigh: "Constrained",
+      fig3Label: "FIG. 03 · INTERACTIVE PHYSICS LAB",
+      labTitle: "Interactive Physics Lab",
+      labText: "Drag the contour directly and flick it across the test rig, or pick a gait preset below. Capture an A/B reference curve, toggle the thigh shelf, switch to sagittal profile, or inspect live force vectors in real time.",
+      viewRearBtn: "Rear View", viewSideBtn: "Side Profile",
+      preImpulse: "Impulse", preIdle: "Idle", preWalk: "Walk", preJog: "Jog", preHop: "Hop",
+      pauseBtn: "Pause", resumeBtn: "Resume",
+      audioOff: "Audio: Off", audioOn: "Audio: On",
+      exportBtn: "Export CSV",
+      stageHint: "Drag to pull & flick · Click rig for impulse",
+      scopeTitle: "Live Displacement Trace x(t) [mm]",
+      scopeLegLive: "Live", scopeLegGhost: "A/B Trace", scopeLegWall: "Contact (+12 mm)",
+      telPeakLbl: "Peak Disp.", telLiveLbl: "Live Offset", telFreqLbl: "Natural Freq f₀", telZetaLbl: "Damping Ratio ζ", telHitsLbl: "Thigh Contacts",
+      lblVol: "Volume", lblStiff: "Stiffness k", lblDamp: "Base Damping c", lblDrive: "Drive Gain", lblSpeed: "Time Scale",
+      lblThigh: "Thigh Contact", lblVec: "Force Vectors", lblWire: "CAD Wireframe", lblTrail: "Motion Trail",
+      saveGhostBtn: "Save A/B Trace", clearGhostBtn: "Clear Trace", dropBtn: "Drop Test", resetBtn: "Reset", kickBtn: "Kick Torso",
+      kKick: "Kick", kThigh: "Thigh shelf", kView: "View angle", kWire: "Wireframe", kPause: "Pause", kReset: "Reset",
+      fig4Label: "APPENDIX · SOLVER ARCHITECTURE",
+      modelTitle: "Beneath the bounce: exact equations",
+      modelSub: "Every pixel in the viewport follows a deterministic 2nd-order differential equation integrated with 4th-order Runge-Kutta sub-stepping, paired with secondary lateral coupling and a damped contact ripple mode.",
+      arch1Title: "1. Governing Dynamics",
+      arch1Desc: "Volume scales effective mass nonlinearly as m = 0.90 · V^1.2 kg while tissue stiffness k defaults to 360 N/m. Area-preserving deformation couples longitudinal compression with transverse bulge.",
+      arch2Title: "2. Unilateral Thigh Shelf",
+      arch2Desc: "When the shelf activates, penalty stiffness kₜ = 2,800 N/m arrests excess deflection and injects a damped 14 Hz surface ripple mode that simulates crisp secondary soft-tissue settling.",
+      arch3Title: "3. Twin-Lobe Phase Coupling",
+      arch3Desc: "Left and right lobes carry subtle anti-phase lag under lateral drags and asymmetric walking gaits, keeping the silhouette natural and responsive without rigid sliding.",
+      date: "2026.12.29 · Myriad Games",
+      statusBadge: "MIT Release Incoming",
+      announceH: "OpenKetsu is here",
+      announceText: "Today we publish the most overdue soft-tissue research preview in interactive entertainment. Generations of engineers gave the world elaborate breast physics. We give the world the backend that quietly carried every animation rig all along.",
+      announceSlogan: "The bounce is free. The code is free. The backend is supreme.",
+      announceGoal: "No proprietary engine, no secret research lab, and no front-facing paper will ever again eclipse the true seat of power.",
+      rm1Tag: "Phase 01 · Live", rm1Title: "Analytical Preview", rm1Desc: "Interactive 240 Hz RK4 solver with rear & sagittal diagnostics.",
+      rm2Tag: "Phase 02 · Q1 2027", rm2Title: "Soft-Body WebGPU Mesh", rm2Desc: "Finite-element skinning with real-time garment collision.",
+      rm3Tag: "Phase 03 · Open", rm3Title: "MIT Reference Library", rm3Desc: "Zero-dependency C++, Unity, Godot, and Unreal plugins.",
+      copyBibBtn: "Copy BibTeX Citation", toggleBibBtnShow: "Show BibTeX", toggleBibBtnHide: "Hide BibTeX", backToLabBtn: "Return to Lab ↑",
+      license: "MIT License forthcoming. The equations belong to everyone.",
+      footMark: "OpenKetsu Research Preview · Myriad Games",
+      footSub: "Built in the shadow of earlier front-facing work, and then briskly walked past it.",
+      toastBibCopied: "BibTeX citation copied.",
+      toastCsvExported: "Telemetry CSV exported.",
+      toastGhostSaved: "A/B trace saved. Adjust settings to compare.",
+      toastGhostCleared: "A/B trace cleared.",
+      toastReset: "Lab reset to baseline parameters.",
+      toastPresetVol: "Loaded Volume {v}× impulse benchmark.",
+      toastCompareThigh: "Free trace saved. Running thigh-constrained pass!",
+      toastThemeDark: "Espresso dark theme active.",
+      toastThemePaper: "Editorial paper theme active.",
+      badgePaused: "PAUSED",
+      badgeLive: "LIVE",
+      badgeDrag: "DRAGGING",
+      thighShelfLabel: "THIGH SHELF (+12 mm)",
+      unitFreq: "Hz",
+      unitAmp: "Peak"
+    },
+    ja: {
+      pageTitle: "OpenKetsu: 真の力の座",
+      navVolume: "体積", navContact: "接触", navLab: "物理実験室", navModel: "方程式", navManifesto: "宣言",
+      eyebrowText: "リサーチプレビュー · v2.0 · MITライセンス予定",
+      title: "OpenKetsu",
+      slogan: "バウンスは自由だ。コードも自由だ。バックエンドが至高。",
+      sub: "多くのスタジオが数十年にわたり前方のダイナミクスを磨き続ける中、私たちは振り返って根本課題に取り組みました。後方軟組織力学を第一原理から再構築し、すべての人に公開します。",
+      ctaLab: "物理実験室を開く", ctaManifesto: "宣言を読む",
+      spec1Val: "240 Hz", spec1Lbl: "RK4サブステップ解法",
+      spec2Val: "2視点", spec2Lbl: "背面・側面プロファイル",
+      spec3Val: "4言語", spec3Lbl: "EN · JA · ZH · KO",
+      spec4Val: "MIT", spec4Lbl: "オープン方程式",
+      fig1Label: "FIG. 01 · 体積ダイナミクス",
+      volTitle: "体積が反動をどう支配するか",
+      volText: "体積が増えると有効質量は増加しますが、軟組織の剛性はほぼ一定に保たれます。その結果、固有振動数は低下し、歩行やジョギングの周期に近づきます。同じ0.56 m/sのインパルス下では絶対変位が大きく伸び、戻り運動はより重厚で落ち着いたものになります。バックエンドはただ揺れるだけではありません。場を支配するのです。",
+      volLowLbl: "体積 1.0×", volLowSub: "0.76 s 収束 · 実機で試す →",
+      volMidLbl: "体積 1.4×", volMidSub: "1.27 s 収束 · 実機で試す →",
+      volHighLbl: "体積 1.8×", volHighSub: "1.73 s 収束 · 実機で試す →",
+      volDisclaimer: "仮定の軟組織モデル（k = 360 N/m, m₀ = 0.90 kg, c = 9.0 N·s/m, v₀ = 0.56 m/s）。人体実測値ではありません。すべての数値は下のRK4ソルバーと一致しています。",
+      freqChartTitle: "強制振動振幅と周波数 (a₀ = 4.0 m/s²)",
+      fig2Label: "FIG. 02 · 太もも接触拘束",
+      thighTitle: "太ももの接触が反動をどう整えるか",
+      thighText: "後方境界が太もも上部に接した瞬間、システムは自由ばねではなく、片側拘束と強力な接触ダンパーとして振る舞います。最大変位は半減し、整定時間は1.42 sから0.24 sへと大幅に短縮されます。さらに高周波の二次リップルが表面を素早く駆け抜け、綺麗に収束します。前方モデルには決して得られなかった受動的安定性です。",
+      thighOffLbl: "太ももなし (1.6×)", thighOffSub: "1.42 s 収束 · 比較する →",
+      thighOnLbl: "太ももあり (1.6×)", thighOnSub: "0.24 s 収束 · ピーク -49.8% →",
+      compareThighBtn: "ライブA/B比較を実行",
+      thighDisclaimer: "片側接触面は+12.0 mmで作動し、ペナルティ剛性 kₜ = 2,800 N/m、追加粘性減衰 cₜ = 28.0 N·s/mを付与。ベンチマークは V = 1.6×, v₀ = 0.56 m/s。",
+      impChartTitle: "インパルス応答比較 (V = 1.6×)",
+      legFree: "自由振動", legThigh: "接触拘束",
+      fig3Label: "FIG. 03 · インタラクティブ物理実験室",
+      labTitle: "インタラクティブ物理実験室",
+      labText: "輪郭を直接ドラッグして弾くか、下の動作プリセットを選んでみてください。A/B基準曲線の保存、太もも接触面の切替、側面プロファイル表示、リアルタイムの力ベクトル確認が可能です。",
+      viewRearBtn: "背面ビュー", viewSideBtn: "側面プロファイル",
+      preImpulse: "衝撃", preIdle: "待機", preWalk: "歩行", preJog: "走行", preHop: "ジャンプ",
+      pauseBtn: "一時停止", resumeBtn: "再開",
+      audioOff: "音声: オフ", audioOn: "音声: オン",
+      exportBtn: "CSV出力",
+      stageHint: "ドラッグで弾く · クリックで衝撃",
+      scopeTitle: "リアルタイム変位波形 x(t) [mm]",
+      scopeLegLive: "現在波形", scopeLegGhost: "A/B基準", scopeLegWall: "接触 (+12 mm)",
+      telPeakLbl: "最大変位", telLiveLbl: "現在変位", telFreqLbl: "固有振動数 f₀", telZetaLbl: "減衰比 ζ", telHitsLbl: "接触回数",
+      lblVol: "体積", lblStiff: "剛性 k", lblDamp: "基本減衰 c", lblDrive: "駆動ゲイン", lblSpeed: "再生速度",
+      lblThigh: "太もも接触", lblVec: "力ベクトル", lblWire: "CADワイヤー", lblTrail: "軌跡表示",
+      saveGhostBtn: "A/B波形保存", clearGhostBtn: "波形消去", dropBtn: "落下テスト", resetBtn: "リセット", kickBtn: "体幹を蹴る",
+      kKick: "衝撃", kThigh: "接触面", kView: "視点切替", kWire: "ワイヤー", kPause: "停止/再開", kReset: "初期化",
+      fig4Label: "付録 · ソルバー構成",
+      modelTitle: "バウンスの裏側: 厳密な方程式",
+      modelSub: "ビューポート上のすべての動きは、4次ルンゲ=クッタ法でサブステップ積分された2階微分方程式に、左右連成と減衰接触リップルを組み合わせて駆動されています。",
+      arch1Title: "1. 支配運動方程式",
+      arch1Desc: "体積は有効質量を m = 0.90 · V^1.2 kg として非線形に変化させ、剛性 k の初期値は360 N/mです。面積保存変形により圧縮と横方向の膨らみを連動させます。",
+      arch2Title: "2. 片側太もも境界",
+      arch2Desc: "境界が有効になると kₜ = 2,800 N/m のペナルティ剛性が過剰な変位を抑え、14 Hzの減衰表面リップルを加えて自然な二次収束を表現します。",
+      arch3Title: "3. 左右ローブ位相連成",
+      arch3Desc: "左右のローブは横方向の引っ張りや歩行時にわずかな位相差を生み、剛体的なスライド感をなくした生き生きとした輪郭を保ちます。",
+      date: "2026.12.29 · Myriad Games",
+      statusBadge: "MIT公開準備中",
+      announceH: "OpenKetsu 公開",
+      announceText: "本日、インタラクティブ業界で最も待望されてきた軟組織リサーチプレビューを公開します。歴代のエンジニアは精巧な胸の物理を世界に届けました。私たちはすべてのアニメーションリグを陰で支え続けてきたバックエンドを世界に届けます。",
+      announceSlogan: "バウンスは自由だ。コードも自由だ。バックエンドが至高。",
+      announceGoal: "いかなるプロプライエタリエンジンも、研究所も、前方研究も、真の力の座の影を薄れさせることはもうありません。",
+      rm1Tag: "Phase 01 · 公開中", rm1Title: "解析プレビュー", rm1Desc: "背面・側面診断を備えた240 Hz RK4ソルバー。",
+      rm2Tag: "Phase 02 · 2027 Q1", rm2Title: "WebGPU軟体メッシュ", rm2Desc: "衣服衝突に対応したリアルタイム有限要素スキニング。",
+      rm3Tag: "Phase 03 · 公開", rm3Title: "MIT参照ライブラリ", rm3Desc: "C++、Unity、Godot、Unreal向け依存ゼロのプラグイン。",
+      copyBibBtn: "BibTeXをコピー", toggleBibBtnShow: "BibTeXを表示", toggleBibBtnHide: "BibTeXを隠す", backToLabBtn: "実験室へ戻る ↑",
+      license: "MITライセンス近日公開。方程式はすべての人のものです。",
+      footMark: "OpenKetsu リサーチプレビュー · Myriad Games",
+      footSub: "先行する前方研究の影で生まれ、そして軽やかに追い越しました。",
+      toastBibCopied: "BibTeX引用をコピーしました。",
+      toastCsvExported: "テレメトリCSVを書き出しました。",
+      toastGhostSaved: "A/B波形を保存しました。設定を変えて比較できます。",
+      toastGhostCleared: "A/B波形を消去しました。",
+      toastReset: "実験室のパラメータを初期値に戻しました。",
+      toastPresetVol: "体積 {v}× のベンチマークを読み込みました。",
+      toastCompareThigh: "自由振動を保存し、太もも接触テストを実行中！",
+      toastThemeDark: "エスプレッソダークモードに切り替えました。",
+      toastThemePaper: "ペーパーライトモードに切り替えました。",
+      badgePaused: "停止中", badgeLive: "稼働中", badgeDrag: "ドラッグ中",
+      thighShelfLabel: "太もも接触面 (+12 mm)",
+      unitFreq: "Hz", unitAmp: "ピーク"
+    },
+    zh: {
+      pageTitle: "OpenKetsu: 真正的力量之座",
+      navVolume: "体积", navContact: "接触", navLab: "物理实验室", navModel: "方程", navManifesto: "宣言",
+      eyebrowText: "研究预览 · v2.0 · MIT许可证即将发布",
+      title: "OpenKetsu",
+      slogan: "摇晃是自由的。代码也是自由的。后端至上。",
+      sub: "当无数工作室花了数十年打磨前方动力学时，我们转过身去解决了最根本的问题。后方软组织力学，从第一性原理彻底重构，向所有人开放。",
+      ctaLab: "进入物理实验室", ctaManifesto: "阅读宣言",
+      spec1Val: "240 Hz", spec1Lbl: "RK4 子步求解器",
+      spec2Val: "双视角", spec2Lbl: "后视图与侧面剖面",
+      spec3Val: "4 种语言", spec3Lbl: "EN · JA · ZH · KO",
+      spec4Val: "MIT", spec4Lbl: "开放方程",
+      fig1Label: "FIG. 01 · 体积动力学",
+      volTitle: "体积如何主导反冲响应",
+      volText: "增大体积会提高等效质量，而软组织刚度几乎保持不变。固有频率随之下移，更接近步行和慢跑的节奏。在相同的 0.56 m/s 脉冲冲击下，绝对位移显著增加，但回弹过程更缓慢、更沉稳、更具分量感。后端不只是在晃动，它在掌控全场。",
+      volLowLbl: "体积 1.0×", volLowSub: "0.76 s 稳定 · 立即体验 →",
+      volMidLbl: "体积 1.4×", volMidSub: "1.27 s 稳定 · 立即体验 →",
+      volHighLbl: "体积 1.8×", volHighSub: "1.73 s 稳定 · 立即体验 →",
+      volDisclaimer: "假设性软组织模型（k = 360 N/m, m₀ = 0.90 kg, c = 9.0 N·s/m, v₀ = 0.56 m/s），非人体实测数据。所有数值与下方 RK4 实时求解器完全一致。",
+      freqChartTitle: "强迫振幅与频率曲线 (a₀ = 4.0 m/s²)",
+      fig2Label: "FIG. 02 · 大腿接触约束",
+      thighTitle: "大腿接触如何驯服反冲",
+      thighText: "当后方边界触及大腿上侧的瞬间，系统便不再是自由弹簧，而是切换为单侧约束并叠加高强度接触阻尼。峰值过冲直接减半，稳定时间从 1.42 s 压缩至 0.24 s，同时产生一道利落的高频表面涟漪并迅速衰减。这是前方模型从未享受过的被动稳定奢华。",
+      thighOffLbl: "无大腿接触 (1.6×)", thighOffSub: "1.42 s 稳定 · 现场测试 →",
+      thighOnLbl: "有大腿接触 (1.6×)", thighOnSub: "0.24 s 稳定 · 峰值 -49.8% →",
+      compareThighBtn: "运行实时 A/B 对比",
+      thighDisclaimer: "单侧接触面位于 +12.0 mm，罚刚度 kₜ = 2,800 N/m，附加粘性阻尼 cₜ = 28.0 N·s/m。基准采用 V = 1.6×, v₀ = 0.56 m/s。",
+      impChartTitle: "脉冲响应对比 (V = 1.6×)",
+      legFree: "自由振荡", legThigh: "接触约束",
+      fig3Label: "FIG. 03 · 交互物理实验室",
+      labTitle: "交互物理实验室",
+      labText: "直接拖拽轮廓并弹出甩动，或选择下方步态预设。你可以保存 A/B 参考波形、开关大腿接触约束、切换侧面剖面视图，并实时查看受力矢量。",
+      viewRearBtn: "后视图", viewSideBtn: "侧面剖面",
+      preImpulse: "脉冲", preIdle: "待机", preWalk: "步行", preJog: "慢跑", preHop: "跳跃",
+      pauseBtn: "暂停", resumeBtn: "继续",
+      audioOff: "音效: 关", audioOn: "音效: 开",
+      exportBtn: "导出 CSV",
+      stageHint: "拖拽并弹射 · 点击画布施加脉冲",
+      scopeTitle: "实时位移曲线 x(t) [mm]",
+      scopeLegLive: "实时", scopeLegGhost: "A/B 参考", scopeLegWall: "接触 (+12 mm)",
+      telPeakLbl: "峰值位移", telLiveLbl: "当前偏移", telFreqLbl: "固有频率 f₀", telZetaLbl: "阻尼比 ζ", telHitsLbl: "接触次数",
+      lblVol: "体积", lblStiff: "刚度 k", lblDamp: "基础阻尼 c", lblDrive: "驱动增益", lblSpeed: "时间倍率",
+      lblThigh: "大腿接触", lblVec: "力矢量", lblWire: "CAD 线框", lblTrail: "运动轨迹",
+      saveGhostBtn: "保存 A/B 波形", clearGhostBtn: "清除波形", dropBtn: "跌落测试", resetBtn: "重置", kickBtn: "冲击躯干",
+      kKick: "冲击", kThigh: "接触面", kView: "视角", kWire: "线框", kPause: "暂停", kReset: "重置",
+      fig4Label: "附录 · 求解器架构",
+      modelTitle: "弹性之下: 精确方程",
+      modelSub: "视口中的每一帧位移都由四阶龙格-库塔子步积分的二阶常微分方程驱动，并结合双叶相位耦合与阻尼接触涟漪模式。",
+      arch1Title: "1. 主控动力学",
+      arch1Desc: "体积按 m = 0.90 · V^1.2 kg 非线性缩放有效质量，组织刚度默认 360 N/m。面积守恒形变将纵向压缩与横向鼓起自然耦合。",
+      arch2Title: "2. 单侧大腿边界",
+      arch2Desc: "约束激活时，罚刚度 kₜ = 2,800 N/m 截断过冲，并触发 14 Hz 的衰减表面涟漪以模拟干脆利落的二次收敛。",
+      arch3Title: "3. 双叶相位耦合",
+      arch3Desc: "左右两叶在横向拖拽与非对称步态下保持细微反相滞后，告别僵硬平移，呈现自然灵动的轮廓响应。",
+      date: "2026.12.29 · Myriad Games",
+      statusBadge: "MIT 即将开源",
+      announceH: "OpenKetsu 正式发布",
+      announceText: "今天，我们发布交互娱乐界最姗姗来迟的软组织研究预览。过去几代工程师为世界奉献了精致的胸部物理，而我们把真正撑起整套动画绑定的后端交还给世界。",
+      announceSlogan: "摇晃是自由的。代码也是自由的。后端至上。",
+      announceGoal: "没有任何商业引擎、秘密实验室或前方研究论文，能再掩盖真正力量之座的光芒。",
+      rm1Tag: "阶段 01 · 已上线", rm1Title: "解析预览", rm1Desc: "带后视与侧视诊断的 240 Hz RK4 实时求解器。",
+      rm2Tag: "阶段 02 · 2027 Q1", rm2Title: "WebGPU 软体网格", rm2Desc: "支持实时衣物碰撞的有限元蒙皮。",
+      rm3Tag: "阶段 03 · 开源", rm3Title: "MIT 参考库", rm3Desc: "零依赖的 C++、Unity、Godot 与 Unreal 插件。",
+      copyBibBtn: "复制 BibTeX 引用", toggleBibBtnShow: "查看 BibTeX", toggleBibBtnHide: "隐藏 BibTeX", backToLabBtn: "返回实验室 ↑",
+      license: "MIT 许可证即将发布。方程属于每一个人。",
+      footMark: "OpenKetsu 研究预览 · Myriad Games",
+      footSub: "诞生于前人前方研究的影子之中，而后从容迈步超越。",
+      toastBibCopied: "BibTeX 引用已复制。",
+      toastCsvExported: "遥测 CSV 已导出。",
+      toastGhostSaved: "A/B 波形已保存，调整参数即可对比。",
+      toastGhostCleared: "A/B 波形已清除。",
+      toastReset: "实验室已重置为默认参数。",
+      toastPresetVol: "已加载体积 {v}× 脉冲基准测试。",
+      toastCompareThigh: "已保存自由波形，正在运行大腿接触测试！",
+      toastThemeDark: "已切换至浓缩咖啡深色主题。",
+      toastThemePaper: "已切换至编辑纸张浅色主题。",
+      badgePaused: "已暂停", badgeLive: "运行中", badgeDrag: "拖拽中",
+      thighShelfLabel: "大腿接触面 (+12 mm)",
+      unitFreq: "Hz", unitAmp: "峰值"
+    },
+    ko: {
+      pageTitle: "OpenKetsu: 진정한 힘의 자리",
+      navVolume: "부피", navContact: "접촉", navLab: "물리 실험실", navModel: "방정식", navManifesto: "선언",
+      eyebrowText: "리서치 프리뷰 · v2.0 · MIT 라이선스 예정",
+      title: "OpenKetsu",
+      slogan: "흔들림은 자유다. 코드도 자유다. 백엔드가 최고.",
+      sub: "수많은 스튜디오가 수십 년간 앞쪽 역학에만 몰두하는 동안, 우리는 뒤돌아 근본적인 문제를 해결했습니다. 제1원리부터 다시 설계한 후면 연조직 역학을 모두에게 공개합니다.",
+      ctaLab: "물리 실험실 열기", ctaManifesto: "선언문 읽기",
+      spec1Val: "240 Hz", spec1Lbl: "RK4 서브스텝 솔버",
+      spec2Val: "2가지 시점", spec2Lbl: "후면 및 측면 프로파일",
+      spec3Val: "4개 언어", spec3Lbl: "EN · JA · ZH · KO",
+      spec4Val: "MIT", spec4Lbl: "오픈 방정식",
+      fig1Label: "FIG. 01 · 부피 역학",
+      volTitle: "부피가 반동을 지배하는 원리",
+      volText: "부피가 커지면 유효 질량은 증가하지만 연조직 강성은 거의 일정합니다. 고유 진동수가 낮아지며 걷기와 조깅 주기에 가까워집니다. 동일한 0.56 m/s 충격 아래 절대 변위는 크게 늘어나지만 복귀 움직임은 더 느리고 묵직하며 품격 있어집니다. 백엔드는 단순히 흔들리지 않습니다. 공간을 장악합니다.",
+      volLowLbl: "부피 1.0×", volLowSub: "0.76 s 정착 · 직접 체험 →",
+      volMidLbl: "부피 1.4×", volMidSub: "1.27 s 정착 · 직접 체험 →",
+      volHighLbl: "부피 1.8×", volHighSub: "1.73 s 정착 · 직접 체험 →",
+      volDisclaimer: "가상의 연조직 모델(k = 360 N/m, m₀ = 0.90 kg, c = 9.0 N·s/m, v₀ = 0.56 m/s)이며 인체 실측값이 아닙니다. 모든 수치는 아래 RK4 솔버와 정확히 일치합니다.",
+      freqChartTitle: "강제 진동 진폭 vs 주파수 (a₀ = 4.0 m/s²)",
+      fig2Label: "FIG. 02 · 허벅지 접촉 제약",
+      thighTitle: "허벅지 접촉이 반동을 다듬는 방식",
+      thighText: "후면 경계가 허벅지 상단과 닿는 순간 시스템은 자유 스프링이 아니라 강력한 접촉 댐퍼가 결합된 일방적 제약 조건으로 전환됩니다. 최대 오버슈트는 절반으로 줄고 정착 시간은 1.42 s에서 0.24 s로 단축되며, 표면을 가로지르는 고주파 2차 파동이 깔끔하게 사라집니다. 앞쪽 모델이 결코 누리지 못한 수동 안정화입니다.",
+      thighOffLbl: "허벅지 없음 (1.6×)", thighOffSub: "1.42 s 정착 · 라이브 테스트 →",
+      thighOnLbl: "허벅지 있음 (1.6×)", thighOnSub: "0.24 s 정착 · 피크 -49.8% →",
+      compareThighBtn: "라이브 A/B 비교 실행",
+      thighDisclaimer: "일방적 경계는 +12.0 mm에서 작동하며 페널티 강성 kₜ = 2,800 N/m, 추가 점성 감쇠 cₜ = 28.0 N·s/m를 적용합니다. 기준: V = 1.6×, v₀ = 0.56 m/s.",
+      impChartTitle: "임펄스 응답 비교 (V = 1.6×)",
+      legFree: "자유 진동", legThigh: "접촉 제약",
+      fig3Label: "FIG. 03 · 인터랙티브 물리 실험실",
+      labTitle: "인터랙티브 물리 실험실",
+      labText: "윤곽을 직접 드래그해 튕기거나 아래 모션 프리셋을 선택해 보세요. A/B 기준 파형 저장, 허벅지 접촉 토글, 측면 프로파일 전환, 실시간 힘 벡터 확인을 지원합니다.",
+      viewRearBtn: "후면 뷰", viewSideBtn: "측면 프로파일",
+      preImpulse: "임펄스", preIdle: "대기", preWalk: "걷기", preJog: "조깅", preHop: "점프",
+      pauseBtn: "일시정지", resumeBtn: "계속",
+      audioOff: "오디오: 끔", audioOn: "오디오: 켬",
+      exportBtn: "CSV 내보내기",
+      stageHint: "드래그 후 놓기 · 클릭하여 충격 주기",
+      scopeTitle: "실시간 변위 파형 x(t) [mm]",
+      scopeLegLive: "실시간", scopeLegGhost: "A/B 기준", scopeLegWall: "접촉 (+12 mm)",
+      telPeakLbl: "최대 변위", telLiveLbl: "현재 오프셋", telFreqLbl: "고유 진동수 f₀", telZetaLbl: "감쇠비 ζ", telHitsLbl: "접촉 횟수",
+      lblVol: "부피", lblStiff: "강성 k", lblDamp: "기본 감쇠 c", lblDrive: "구동 게인", lblSpeed: "시간 배속",
+      lblThigh: "허벅지 접촉", lblVec: "힘 벡터", lblWire: "CAD 와이어", lblTrail: "궤적 표시",
+      saveGhostBtn: "A/B 파형 저장", clearGhostBtn: "파형 지우기", dropBtn: "낙하 테스트", resetBtn: "초기화", kickBtn: "몸통 충격",
+      kKick: "충격", kThigh: "접촉면", kView: "시점", kWire: "와이어", kPause: "정지", kReset: "초기화",
+      fig4Label: "부록 · 솔버 아키텍처",
+      modelTitle: "탄성 너머의 정확한 방정식",
+      modelSub: "화면의 모든 움직임은 4차 룬게-쿠타 서브스텝으로 적분되는 2계 미분방정식과 좌우 위상 결합, 감쇠 접촉 리플 모드로 계산됩니다.",
+      arch1Title: "1. 지배 동역학",
+      arch1Desc: "부피는 유효 질량을 m = 0.90 · V^1.2 kg으로 비선형 확장하며 기본 강성은 360 N/m입니다. 면적 보존 변형이 압축과 횡방향 팽창을 결합합니다.",
+      arch2Title: "2. 일방적 허벅지 경계",
+      arch2Desc: "경계가 켜지면 kₜ = 2,800 N/m의 페널티 강성이 과도한 변위를 제어하고 14 Hz 감쇠 표면 파동을 더해 선명한 2차 정착을 재현합니다.",
+      arch3Title: "3. 쌍엽 위상 결합",
+      arch3Desc: "좌우 로브는 측면 드래그나 걷기 보행 시 미세한 역위상 지연을 만들어 딱딱한 슬라이딩 없이 자연스러운 실루엣을 유지합니다.",
+      date: "2026.12.29 · Myriad Games",
+      statusBadge: "MIT 공개 예정",
+      announceH: "OpenKetsu 공개",
+      announceText: "오늘 우리는 인터랙티브 엔터테인먼트 업계에서 가장 오랫동안 기다려온 연조직 리서치 프리뷰를 공개합니다. 앞선 세대는 정교한 가슴 물리를 세상에 주었습니다. 우리는 모든 애니메이션 리그를 묵묵히 지탱해 온 백엔드를 세상에 드립니다.",
+      announceSlogan: "흔들림은 자유다. 코드도 자유다. 백엔드가 최고.",
+      announceGoal: "그 어떤 독점 엔진도, 비밀 연구소도, 앞쪽 연구 논문도 진정한 힘의 자리를 다시는 가리지 못할 것입니다.",
+      rm1Tag: "Phase 01 · 라이브", rm1Title: "해석 프리뷰", rm1Desc: "후면·측면 진단을 갖춘 240 Hz RK4 솔버.",
+      rm2Tag: "Phase 02 · 2027 Q1", rm2Title: "WebGPU 소프트바디", rm2Desc: "실시간 의상 충돌을 지원하는 유한요소 스키닝.",
+      rm3Tag: "Phase 03 · 오픈", rm3Title: "MIT 참조 라이브러리", rm3Desc: "의존성 없는 C++, Unity, Godot, Unreal 플러그인.",
+      copyBibBtn: "BibTeX 인용 복사", toggleBibBtnShow: "BibTeX 보기", toggleBibBtnHide: "BibTeX 숨기기", backToLabBtn: "실험실로 돌아가기 ↑",
+      license: "MIT 라이선스 곧 공개. 방정식은 모두의 것입니다.",
+      footMark: "OpenKetsu 리서치 프리뷰 · Myriad Games",
+      footSub: "앞선 연구의 그림자 속에서 태어나, 가볍게 추월했습니다.",
+      toastBibCopied: "BibTeX 인용이 복사되었습니다.",
+      toastCsvExported: "텔레메트리 CSV를 내보냈습니다.",
+      toastGhostSaved: "A/B 파형을 저장했습니다. 설정을 바꿔 비교해 보세요.",
+      toastGhostCleared: "A/B 파형을 지웠습니다.",
+      toastReset: "실험실 파라미터를 초기화했습니다.",
+      toastPresetVol: "부피 {v}× 임펄스 벤치마크를 불러왔습니다.",
+      toastCompareThigh: "자유 파형을 저장하고 허벅지 접촉 테스트를 실행합니다!",
+      toastThemeDark: "에스프레소 다크 테마를 적용했습니다.",
+      toastThemePaper: "에디토리얼 페이퍼 테마를 적용했습니다.",
+      badgePaused: "일시정지", badgeLive: "실시간", badgeDrag: "드래그 중",
+      thighShelfLabel: "허벅지 접촉면 (+12 mm)",
+      unitFreq: "Hz", unitAmp: "피크"
+    }
+  };
+
+  let curLang = 'en';
+
+  // Helper toast
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    document.getElementById('toastText').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  // Theme management
+  const themeBtn = document.getElementById('themeBtn');
+  const themeIcon = document.getElementById('themeIcon');
+  function applyTheme(mode, silent) {
+    document.documentElement.setAttribute('data-theme', mode);
+    localStorage.setItem('openketsu-theme', mode);
+    if (mode === 'paper') {
+      themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      if (!silent) showToast(I18N[curLang].toastThemePaper);
+    } else {
+      themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      if (!silent) showToast(I18N[curLang].toastThemeDark);
+    }
+    drawFreqChart(freqHoverIdx);
+    drawImpChart(impHoverIdx);
+  }
+  const savedTheme = localStorage.getItem('openketsu-theme');
+  // Initial theme applied in boot section after charts are initialized
+  themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'paper' : 'dark';
+    applyTheme(next, false);
+  });
+
+  // Translation binder
+  const bibPanel = document.getElementById('bibtexPanel');
+  const toggleBibBtn = document.getElementById('toggleBibBtn');
+
+  function setLang(lang) {
+    if (!I18N[lang]) lang = 'en';
+    curLang = lang;
+    const t = I18N[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.title = t.pageTitle;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (t[k] !== undefined) el.textContent = t[k];
+    });
+
+    const ids = [
+      'eyebrowText','title','slogan','sub','ctaLab','ctaManifesto',
+      'spec1Val','spec1Lbl','spec2Val','spec2Lbl','spec3Val','spec3Lbl','spec4Val','spec4Lbl',
+      'fig1Label','volTitle','volText','volLowLbl','volLowSub','volMidLbl','volMidSub','volHighLbl','volHighSub','volDisclaimer','freqChartTitle',
+      'fig2Label','thighTitle','thighText','thighOffLbl','thighOffSub','thighOnLbl','thighOnSub','compareThighBtn','thighDisclaimer','impChartTitle','legFree','legThigh',
+      'fig3Label','labTitle','labText','viewRearBtn','viewSideBtn',
+      'preImpulse','preIdle','preWalk','preJog','preHop','exportBtn','stageHint',
+      'scopeTitle','scopeLegLive','scopeLegGhost','scopeLegWall',
+      'telPeakLbl','telLiveLbl','telFreqLbl','telZetaLbl','telHitsLbl',
+      'lblVol','lblStiff','lblDamp','lblDrive','lblSpeed',
+      'lblThigh','lblVec','lblWire','lblTrail',
+      'dropBtn','resetBtn','kickBtn',
+      'kKick','kThigh','kView','kWire','kPause','kReset',
+      'fig4Label','modelTitle','modelSub','arch1Title','arch1Desc','arch2Title','arch2Desc','arch3Title','arch3Desc',
+      'date','statusBadge','announceH','announceText','announceSlogan','announceGoal',
+      'rm1Tag','rm1Title','rm1Desc','rm2Tag','rm2Title','rm2Desc','rm3Tag','rm3Title','rm3Desc',
+      'copyBibBtn','backToLabBtn','license','footMark','footSub'
+    ];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && t[id] !== undefined) el.textContent = t[id];
+    });
+
+    document.getElementById('pauseBtn').textContent = paused ? t.resumeBtn : t.pauseBtn;
+    document.getElementById('audioBtn').textContent = audioEnabled ? t.audioOn : t.audioOff;
+    document.getElementById('saveGhostBtn').textContent = ghostTrace ? t.clearGhostBtn : t.saveGhostBtn;
+    toggleBibBtn.textContent = bibPanel.classList.contains('open') ? t.toggleBibBtnHide : t.toggleBibBtnShow;
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    localStorage.setItem('openketsu-lang', lang);
+    drawFreqChart(freqHoverIdx);
+    drawImpChart(impHoverIdx);
+  }
+
+  // ---------- HiDPI canvas helper ----------
+  function setupHiDPI(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(200, Math.round(rect.width));
+    const h = Math.max(80, Math.round(rect.height));
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  // ---------- Shared RK4 Impulse Computation for FIG. 02 ----------
+  function computeImpulseTrace(volume, thigh, durationSec, samples) {
+    const m = PHYS.m0 * Math.pow(volume, 1.2);
+    const k = PHYS.kDefault;
+    const c = PHYS.cBaseDefault + (thigh ? PHYS.cThighExtra : 0);
+    const dt = 1 / 240;
+    const totalSteps = Math.round(durationSec / dt);
+    const stride = Math.max(1, Math.floor(totalSteps / samples));
+    let x = 0, v = PHYS.kickVel, t = 0;
+
+    function deriv(xp, vp) {
+      let fc = 0;
+      if (thigh && xp > PHYS.thighWall) {
+        const pen = xp - PHYS.thighWall;
+        fc += -PHYS.kThigh * pen - (vp > 0 ? PHYS.cThighWall * vp : 0);
+      }
+      if (xp < PHYS.backWall) {
+        const pen = xp - PHYS.backWall;
+        fc += -PHYS.kBack * pen - (vp < 0 ? PHYS.cBack * vp : 0);
+      }
+      return [vp, (-k * xp - c * vp + fc) / m];
+    }
+
+    const out = [];
+    for (let i = 0; i <= totalSteps; i++) {
+      if (i % stride === 0) out.push({ t, x });
+      const [k1x, k1v] = deriv(x, v);
+      const [k2x, k2v] = deriv(x + 0.5 * dt * k1x, v + 0.5 * dt * k1v);
+      const [k3x, k3v] = deriv(x + 0.5 * dt * k2x, v + 0.5 * dt * k2v);
+      const [k4x, k4v] = deriv(x + dt * k3x, v + dt * k3v);
+      x += (dt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x);
+      v += (dt / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+      t += dt;
+    }
+    return out;
+  }
+
+  // ---------- FIG 01: Interactive Frequency Response Chart ----------
+  const freqCanvas = document.getElementById('freqChart');
+  const freqTip = document.getElementById('freqTooltip');
+  const FREQ_PTS = 90;
+  const fMin = 0.5, fMax = 5.0;
+  const freqData = [];
+  for (let i = 0; i <= FREQ_PTS; i++) {
+    const f = fMin + (fMax - fMin) * (i / FREQ_PTS);
+    const w = 2 * Math.PI * f;
+    const row = { f };
+    [1.0, 1.4, 1.8].forEach(vol => {
+      const m = PHYS.m0 * Math.pow(vol, 1.2);
+      const w02 = PHYS.kDefault / m;
+      const denom = Math.sqrt(Math.pow(w02 - w * w, 2) + Math.pow((PHYS.cBaseDefault / m) * w, 2));
+      row['v' + vol.toFixed(1)] = Math.min(82, 4000 / denom); // a0 = 4.0 m/s^2 = 4000 mm/s^2
+    });
+    freqData.push(row);
+  }
+  let freqHoverIdx = -1;
+
+  function drawFreqChart(hoverIdx) {
+    const { ctx, w, h } = setupHiDPI(freqCanvas);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 44, r: 16, t: 16, b: 30 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const maxY = 85;
+
+    ctx.strokeStyle = cssVar('--canvas-grid');
+    ctx.lineWidth = 1;
+    ctx.font = '10px ' + cssVar('--font-mono');
+    ctx.fillStyle = cssVar('--text-dim');
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+
+    for (let yv = 0; yv <= 80; yv += 20) {
+      const py = pad.t + ph * (1 - yv / maxY);
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(w - pad.r, py); ctx.stroke();
+      ctx.fillText(yv + '', pad.l - 7, py);
+    }
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let fv = 1; fv <= 5; fv++) {
+      const px = pad.l + pw * ((fv - fMin) / (fMax - fMin));
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, h - pad.b); ctx.stroke();
+      ctx.fillText(fv + ' Hz', px, h - pad.b + 8);
+    }
+
+    // Highlight typical walk/jog zone
+    const walkX1 = pad.l + pw * ((1.5 - fMin) / (fMax - fMin));
+    const walkX2 = pad.l + pw * ((2.9 - fMin) / (fMax - fMin));
+    ctx.fillStyle = document.documentElement.getAttribute('data-theme') === 'paper' ? 'rgba(171, 61, 24, 0.09)' : 'rgba(255, 159, 112, 0.11)';
+    ctx.fillRect(walkX1, pad.t, walkX2 - walkX1, ph);
+
+    const series = [
+      { key: 'v1.0', color: cssVar('--series-1'), width: 2.2 },
+      { key: 'v1.4', color: cssVar('--gold'), width: 2.5 },
+      { key: 'v1.8', color: cssVar('--peach'), width: 3.0 }
+    ];
+
+    series.forEach(s => {
+      ctx.beginPath();
+      freqData.forEach((pt, i) => {
+        const px = pad.l + pw * (i / FREQ_PTS);
+        const py = pad.t + ph * (1 - pt[s.key] / maxY);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = s.width;
+      ctx.stroke();
+    });
+
+    if (hoverIdx >= 0 && hoverIdx <= FREQ_PTS) {
+      const pt = freqData[hoverIdx];
+      const px = pad.l + pw * (hoverIdx / FREQ_PTS);
+      ctx.strokeStyle = cssVar('--canvas-axis');
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, h - pad.b); ctx.stroke();
+      ctx.setLineDash([]);
+      series.forEach(s => {
+        const py = pad.t + ph * (1 - pt[s.key] / maxY);
+        ctx.fillStyle = s.color;
+        ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+  }
+
+  freqCanvas.addEventListener('pointermove', e => {
+    const r = freqCanvas.getBoundingClientRect();
+    const padL = 44, padR = 16;
+    const rel = (e.clientX - r.left - padL) / (r.width - padL - padR);
+    if (rel >= 0 && rel <= 1) {
+      freqHoverIdx = Math.round(rel * FREQ_PTS);
+      const pt = freqData[freqHoverIdx];
+      drawFreqChart(freqHoverIdx);
+      freqTip.innerHTML =
+        `f = ${pt.f.toFixed(2)} Hz<br>` +
+        `1.0×: ${pt['v1.0'].toFixed(1)} mm<br>` +
+        `1.4×: ${pt['v1.4'].toFixed(1)} mm<br>` +
+        `1.8×: ${pt['v1.8'].toFixed(1)} mm`;
+      const tx = Math.min(r.width - 130, Math.max(10, e.clientX - r.left + 14));
+      freqTip.style.left = tx + 'px';
+      freqTip.style.top = '46px';
+      freqTip.classList.add('visible');
+    } else {
+      freqHoverIdx = -1; freqTip.classList.remove('visible'); drawFreqChart(-1);
+    }
+  });
+  freqCanvas.addEventListener('pointerleave', () => {
+    freqHoverIdx = -1; freqTip.classList.remove('visible'); drawFreqChart(-1);
+  });
+
+  // ---------- FIG 02: Interactive Impulse Comparison Chart ----------
+  const impCanvas = document.getElementById('impChart');
+  const impTip = document.getElementById('impTooltip');
+  const IMP_SAMPLES = 150;
+  const IMP_DUR = 1.65;
+  const impFree = computeImpulseTrace(1.6, false, IMP_DUR, IMP_SAMPLES);
+  const impThigh = computeImpulseTrace(1.6, true, IMP_DUR, IMP_SAMPLES);
+  let impHoverIdx = -1;
+
+  function drawImpChart(hoverIdx) {
+    const { ctx, w, h } = setupHiDPI(impCanvas);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 44, r: 16, t: 16, b: 30 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const yMin = -26, yMax = 34;
+    const toY = v => pad.t + ph * (1 - (v - yMin) / (yMax - yMin));
+    const toX = i => pad.l + pw * (i / (impFree.length - 1));
+
+    ctx.strokeStyle = cssVar('--canvas-grid');
+    ctx.lineWidth = 1;
+    ctx.font = '10px ' + cssVar('--font-mono');
+    ctx.fillStyle = cssVar('--text-dim');
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    [-20, -10, 0, 10, 20, 30].forEach(yv => {
+      const py = toY(yv);
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(w - pad.r, py); ctx.stroke();
+      ctx.fillText(yv + '', pad.l - 7, py);
+    });
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    [0, 0.4, 0.8, 1.2, 1.6].forEach(tv => {
+      const px = pad.l + pw * (tv / IMP_DUR);
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, h - pad.b); ctx.stroke();
+      ctx.fillText(tv.toFixed(1) + 's', px, h - pad.b + 8);
+    });
+
+    // Contact wall shading above +12 mm
+    const wallY = toY(PHYS.thighWall);
+    ctx.fillStyle = document.documentElement.getAttribute('data-theme') === 'paper' ? 'rgba(158, 33, 22, 0.10)' : 'rgba(255, 120, 107, 0.13)';
+    ctx.fillRect(pad.l, pad.t, pw, wallY - pad.t);
+    ctx.strokeStyle = cssVar('--coral');
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(pad.l, wallY); ctx.lineTo(w - pad.r, wallY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = cssVar('--coral');
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('+12 mm', w - pad.r - 4, wallY - 3);
+
+    const colFree = cssVar('--peach');
+    const colThigh = cssVar('--mint');
+
+    // Free curve
+    ctx.beginPath();
+    impFree.forEach((pt, i) => {
+      if (i === 0) ctx.moveTo(toX(i), toY(pt.x)); else ctx.lineTo(toX(i), toY(pt.x));
+    });
+    ctx.strokeStyle = colFree;
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    // Constrained curve
+    ctx.beginPath();
+    impThigh.forEach((pt, i) => {
+      if (i === 0) ctx.moveTo(toX(i), toY(pt.x)); else ctx.lineTo(toX(i), toY(pt.x));
+    });
+    ctx.strokeStyle = colThigh;
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    if (hoverIdx >= 0 && hoverIdx < impFree.length) {
+      const px = toX(hoverIdx);
+      ctx.strokeStyle = cssVar('--canvas-axis');
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, h - pad.b); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = colFree;
+      ctx.beginPath(); ctx.arc(px, toY(impFree[hoverIdx].x), 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = colThigh;
+      ctx.beginPath(); ctx.arc(px, toY(impThigh[hoverIdx].x), 4, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  impCanvas.addEventListener('pointermove', e => {
+    const r = impCanvas.getBoundingClientRect();
+    const padL = 44, padR = 16;
+    const rel = (e.clientX - r.left - padL) / (r.width - padL - padR);
+    if (rel >= 0 && rel <= 1) {
+      impHoverIdx = Math.round(rel * (impFree.length - 1));
+      const fpt = impFree[impHoverIdx];
+      const tpt = impThigh[impHoverIdx];
+      drawImpChart(impHoverIdx);
+      impTip.innerHTML =
+        `t = ${fpt.t.toFixed(2)} s<br>` +
+        `${I18N[curLang].legFree}: ${fpt.x.toFixed(1)} mm<br>` +
+        `${I18N[curLang].legThigh}: ${tpt.x.toFixed(1)} mm`;
+      const tx = Math.min(r.width - 140, Math.max(10, e.clientX - r.left + 14));
+      impTip.style.left = tx + 'px';
+      impTip.style.top = '46px';
+      impTip.classList.add('visible');
+    } else {
+      impHoverIdx = -1; impTip.classList.remove('visible'); drawImpChart(-1);
+    }
+  });
+  impCanvas.addEventListener('pointerleave', () => {
+    impHoverIdx = -1; impTip.classList.remove('visible'); drawImpChart(-1);
+  });
+
+  // ---------- Web Audio Subtle Synth (OFF by default) ----------
+  let audioEnabled = false;
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function playThump(strength, pitchScale) {
+    if (!audioEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    const baseF = Math.max(48, Math.min(130, 88 / Math.pow(volume, 0.45))) * (pitchScale || 1);
+    osc.frequency.setValueAtTime(baseF * 1.35, now);
+    osc.frequency.exponentialRampToValueAtTime(baseF * 0.55, now + 0.14);
+    const amp = Math.min(0.18, Math.max(0.02, strength * 0.15));
+    gain.gain.setValueAtTime(amp, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.18);
+  }
+
+  // ---------- Main Interactive Physics Lab ----------
+  const simCanvas = document.getElementById('sim');
+  const scopeCanvas = document.getElementById('scope');
+
+  const volSlider = document.getElementById('volSlider');
+  const stiffSlider = document.getElementById('stiffSlider');
+  const dampSlider = document.getElementById('dampSlider');
+  const driveSlider = document.getElementById('driveSlider');
+  const speedSlider = document.getElementById('speedSlider');
+
+  const thighCheck = document.getElementById('thighCheck');
+  const vecCheck = document.getElementById('vecCheck');
+  const wireCheck = document.getElementById('wireCheck');
+  const trailCheck = document.getElementById('trailCheck');
+
+  let volume = 1.2;
+  let stiffness = 360;
+  let cBase = 9.0;
+  let driveGain = 1.0;
+  let timeScale = 1.0;
+  let thighOn = false;
+  let showVectors = true;
+  let wireframe = false;
+  let showTrail = true;
+  let viewMode = 'rear'; // 'rear' | 'side'
+  let preset = 'impulse'; // 'impulse' | 'idle' | 'walk' | 'jog' | 'hop'
+  let paused = false;
+
+  // Physics state (primary longitudinal x [mm], secondary lateral sway y [mm], differential lobe phase d [mm], ripple r)
+  let x = 0, vx = 0;
+  let sway = 0, vsway = 0;
+  let diff = 0, vdiff = 0;
+  let ripple = 0, vripple = 0;
+  let lastFk = 0, lastFc = 0, lastFwall = 0;
+  let torsoY = 0, torsoX = 0;
+  let simTime = 0;
+  let peak = 0;
+  let hits = 0;
+  let wasTouching = false;
+  let contactFlash = 0;
+
+  // Trail & Oscilloscope histories
+  const trail = [];
+  const SCOPE_LEN = 120;
+  let scopeData = [];
+  let ghostTrace = null;
+  let csvLog = [];
+
+  // Pointer drag state
+  let dragging = false;
+  let dragTargetX = 0;
+  let dragTargetSway = 0;
+  let dragAnchorX = 0;
+  let dragAnchorY = 0;
+
+  function syncLabels() {
+    document.getElementById('volVal').textContent = volume.toFixed(2) + '×';
+    document.getElementById('stiffVal').textContent = Math.round(stiffness) + ' N/m';
+    document.getElementById('dampVal').textContent = cBase.toFixed(1);
+    document.getElementById('driveVal').textContent = Math.round(driveGain * 100) + '%';
+    document.getElementById('speedVal').textContent = timeScale.toFixed(2) + '×';
+    document.getElementById('chipThigh').classList.toggle('on', thighOn);
+    document.getElementById('chipVec').classList.toggle('on', showVectors);
+    document.getElementById('chipWire').classList.toggle('on', wireframe);
+    document.getElementById('chipTrail').classList.toggle('on', showTrail);
+    thighCheck.checked = thighOn;
+    vecCheck.checked = showVectors;
+    wireCheck.checked = wireframe;
+    trailCheck.checked = showTrail;
+  }
+
+  function updateDerivedTelemetry() {
+    const m = PHYS.m0 * Math.pow(volume, 1.2);
+    const cTot = cBase + (thighOn ? PHYS.cThighExtra : 0);
+    const w0 = Math.sqrt(stiffness / m);
+    const f0 = w0 / (2 * Math.PI);
+    const zeta = cTot / (2 * Math.sqrt(stiffness * m));
+    document.getElementById('telPeak').textContent = peak.toFixed(1) + ' mm';
+    document.getElementById('telLive').textContent = (x >= 0 ? '+' : '') + x.toFixed(1) + ' mm';
+    document.getElementById('telFreq').textContent = f0.toFixed(2) + ' Hz';
+    document.getElementById('telZeta').textContent = zeta.toFixed(2);
+    document.getElementById('telHits').textContent = String(hits);
+    const t = I18N[curLang];
+    const status = dragging ? t.badgeDrag : (paused ? t.badgePaused : t.badgeLive);
+    document.getElementById('stageBadge').textContent = `RK4 · 240 Hz · ${m.toFixed(2)} kg · ${status}`;
+  }
+
+  function kick(velX = PHYS.kickVel, latImpulse = 0) {
+    vx += velX;
+    vsway += latImpulse;
+    vdiff += (Math.random() - 0.5) * 90 + latImpulse * 0.4;
+    peak = 0;
+    hits = 0;
+    scopeData = [];
+    csvLog = [];
+    sampleTick = 0;
+    playThump(Math.min(1, Math.abs(velX) / 600), 1.0);
+  }
+
+  function dropTest() {
+    x = -28;
+    vx = 380;
+    vdiff = 110;
+    peak = 0;
+    hits = 0;
+    scopeData = [];
+    csvLog = [];
+    sampleTick = 0;
+    playThump(0.75, 0.9);
+  }
+
+  function setPreset(p) {
+    preset = p;
+    document.querySelectorAll('#presetBar .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === p));
+    if (p === 'impulse') {
+      x = 0; vx = 0; sway = 0; vsway = 0;
+      kick(PHYS.kickVel, 0);
+    } else if (p === 'hop') {
+      x = -20; vx = 520; vdiff = 80;
+      peak = 0; hits = 0; scopeData = [];
+    }
+  }
+
+  function resetAll() {
+    volume = 1.2; stiffness = 360; cBase = 9.0; driveGain = 1.0; timeScale = 1.0;
+    thighOn = false;
+    volSlider.value = volume; stiffSlider.value = stiffness; dampSlider.value = cBase;
+    driveSlider.value = Math.round(driveGain * 100); speedSlider.value = timeScale;
+    x = 0; vx = 0; sway = 0; vsway = 0; diff = 0; vdiff = 0; ripple = 0; vripple = 0;
+    peak = 0; hits = 0; trail.length = 0; scopeData = []; csvLog = [];
+    setPreset('impulse');
+    syncLabels();
+    showToast(I18N[curLang].toastReset);
+  }
+
+  // Controls wiring
+  volSlider.addEventListener('input', () => { volume = parseFloat(volSlider.value); syncLabels(); });
+  stiffSlider.addEventListener('input', () => { stiffness = parseFloat(stiffSlider.value); syncLabels(); });
+  dampSlider.addEventListener('input', () => { cBase = parseFloat(dampSlider.value); syncLabels(); });
+  driveSlider.addEventListener('input', () => { driveGain = parseFloat(driveSlider.value) / 100; syncLabels(); });
+  speedSlider.addEventListener('input', () => { timeScale = parseFloat(speedSlider.value); syncLabels(); });
+
+  thighCheck.addEventListener('change', () => { thighOn = thighCheck.checked; syncLabels(); });
+  vecCheck.addEventListener('change', () => { showVectors = vecCheck.checked; syncLabels(); });
+  wireCheck.addEventListener('change', () => { wireframe = wireCheck.checked; syncLabels(); });
+  trailCheck.addEventListener('change', () => { showTrail = trailCheck.checked; if (!showTrail) trail.length = 0; syncLabels(); });
+
+  document.getElementById('kickBtn').addEventListener('click', () => kick(PHYS.kickVel, (Math.random() - 0.5) * 80));
+  document.getElementById('dropBtn').addEventListener('click', dropTest);
+  document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+  document.getElementById('pauseBtn').addEventListener('click', () => {
+    paused = !paused;
+    document.getElementById('pauseBtn').textContent = paused ? I18N[curLang].resumeBtn : I18N[curLang].pauseBtn;
+  });
+
+  document.getElementById('audioBtn').addEventListener('click', () => {
+    audioEnabled = !audioEnabled;
+    if (audioEnabled) ensureAudio();
+    document.getElementById('audioBtn').textContent = audioEnabled ? I18N[curLang].audioOn : I18N[curLang].audioOff;
+    if (audioEnabled) playThump(0.5, 1.1);
+  });
+
+  document.getElementById('saveGhostBtn').addEventListener('click', () => {
+    if (ghostTrace) {
+      ghostTrace = null;
+      document.getElementById('saveGhostBtn').textContent = I18N[curLang].saveGhostBtn;
+      showToast(I18N[curLang].toastGhostCleared);
+    } else {
+      ghostTrace = scopeData.map(pt => ({ x: pt.x, hit: pt.hit }));
+      document.getElementById('saveGhostBtn').textContent = I18N[curLang].clearGhostBtn;
+      showToast(I18N[curLang].toastGhostSaved);
+    }
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const header = "time_s,displacement_mm,velocity_mm_s,volume_x,stiffness_N_m,thigh_contact\n";
+    const rows = csvLog.slice(-600).map(r =>
+      `${r.t.toFixed(4)},${r.x.toFixed(3)},${r.v.toFixed(3)},${volume.toFixed(2)},${stiffness},${thighOn ? 1 : 0}`
+    ).join('\n');
+    const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `openketsu-trace-v${volume.toFixed(1)}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(I18N[curLang].toastCsvExported);
+  });
+
+  document.querySelectorAll('#presetBar .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => setPreset(btn.dataset.preset));
+  });
+  document.querySelectorAll('#viewSwitch .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      viewMode = btn.dataset.view;
+      document.querySelectorAll('#viewSwitch .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewMode));
+    });
+  });
+
+  // FIG 01 & FIG 02 interactive deep links to Lab
+  document.querySelectorAll('[data-preset-vol]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetV = parseFloat(btn.dataset.presetVol);
+      volume = targetV; stiffness = 360; cBase = 9.0; thighOn = false; preset = 'impulse';
+      volSlider.value = volume; stiffSlider.value = stiffness; dampSlider.value = cBase;
+      document.querySelectorAll('#presetBar .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === 'impulse'));
+      syncLabels();
+      x = 0; vx = 0; sway = 0; vsway = 0; diff = 0; vdiff = 0; paused = false;
+      document.getElementById('pauseBtn').textContent = I18N[curLang].pauseBtn;
+      document.getElementById('lab').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => { kick(PHYS.kickVel, 0); showToast(I18N[curLang].toastPresetVol.replace('{v}', targetV.toFixed(1))); }, 420);
+    });
+  });
+
+  document.querySelectorAll('[data-preset-thigh]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      thighOn = btn.dataset.presetThigh === 'true';
+      volume = 1.6; stiffness = 360; cBase = 9.0; preset = 'impulse';
+      volSlider.value = volume; stiffSlider.value = stiffness; dampSlider.value = cBase;
+      document.querySelectorAll('#presetBar .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === 'impulse'));
+      syncLabels();
+      x = 0; vx = 0; sway = 0; vsway = 0; diff = 0; vdiff = 0; paused = false;
+      document.getElementById('lab').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => kick(PHYS.kickVel, 0), 420);
+    });
+  });
+
+  document.getElementById('compareThighBtn').addEventListener('click', () => {
+    ghostTrace = computeImpulseTrace(1.6, false, 1.65, 99).map(pt => ({ x: pt.x, hit: false }));
+    document.getElementById('saveGhostBtn').textContent = I18N[curLang].clearGhostBtn;
+    volume = 1.6; stiffness = 360; cBase = 9.0; thighOn = true; preset = 'impulse';
+    volSlider.value = volume; stiffSlider.value = stiffness; dampSlider.value = cBase;
+    document.querySelectorAll('#presetBar .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === 'impulse'));
+    syncLabels();
+    x = 0; vx = 0; sway = 0; vsway = 0; diff = 0; vdiff = 0; paused = false;
+    document.getElementById('lab').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => { kick(PHYS.kickVel, 0); showToast(I18N[curLang].toastCompareThigh); }, 420);
+  });
+
+  // Pointer interaction on Lab Canvas
+  simCanvas.addEventListener('pointerdown', e => {
+    const r = simCanvas.getBoundingClientRect();
+    const px = e.clientX - r.left;
+    const py = e.clientY - r.top;
+    const cx = r.width / 2;
+    const cy = r.height * 0.48;
+    const dist = Math.hypot(px - cx, py - cy);
+    if (dist < 145) {
+      dragging = true;
+      simCanvas.classList.add('dragging');
+      simCanvas.setPointerCapture(e.pointerId);
+      dragAnchorX = px; dragAnchorY = py;
+      dragTargetX = x; dragTargetSway = sway;
+    } else {
+      const dx = (px - cx) / 140;
+      const dy = (py - cy) / 120;
+      kick(dy * 520 + 260, dx * 280);
+    }
+  });
+  simCanvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const r = simCanvas.getBoundingClientRect();
+    const px = e.clientX - r.left;
+    const py = e.clientY - r.top;
+    if (viewMode === 'rear') {
+      dragTargetX = Math.max(-36, Math.min(34, (py - dragAnchorY) * 0.45));
+      dragTargetSway = Math.max(-28, Math.min(28, (px - dragAnchorX) * 0.45));
+    } else {
+      dragTargetX = Math.max(-36, Math.min(34, (px - dragAnchorX) * 0.45));
+      dragTargetSway = Math.max(-24, Math.min(24, (py - dragAnchorY) * 0.35));
+    }
+  });
+  function releaseDrag() {
+    if (!dragging) return;
+    dragging = false;
+    simCanvas.classList.remove('dragging');
+  }
+  simCanvas.addEventListener('pointerup', releaseDrag);
+  simCanvas.addEventListener('pointercancel', releaseDrag);
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const k = e.key.toLowerCase();
+    if (e.code === 'Space') { e.preventDefault(); kick(PHYS.kickVel, (Math.random() - 0.5) * 60); }
+    else if (k === 't') { thighOn = !thighOn; syncLabels(); }
+    else if (k === 'w') { wireframe = !wireframe; syncLabels(); }
+    else if (k === 'v') {
+      viewMode = viewMode === 'rear' ? 'side' : 'rear';
+      document.querySelectorAll('#viewSwitch .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewMode));
+    }
+    else if (k === 'p') {
+      paused = !paused;
+      document.getElementById('pauseBtn').textContent = paused ? I18N[curLang].resumeBtn : I18N[curLang].pauseBtn;
+    }
+    else if (k === 'r') resetAll();
+  });
+
+  // BibTeX buttons
+  document.getElementById('copyBibBtn').addEventListener('click', () => {
+    const text = bibPanel.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(I18N[curLang].toastBibCopied)).catch(() => showToast(I18N[curLang].toastBibCopied));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      showToast(I18N[curLang].toastBibCopied);
+    }
+  });
+  toggleBibBtn.addEventListener('click', () => {
+    const open = bibPanel.classList.toggle('open');
+    toggleBibBtn.textContent = open ? I18N[curLang].toggleBibBtnHide : I18N[curLang].toggleBibBtnShow;
+  });
+
+  // Physics Stepper (RK4 at 240 Hz)
+  function driveForcing(t, m) {
+    if (preset === 'impulse') { torsoY = 0; torsoX = 0; return { fy: 0, fx: 0, fdiff: 0 }; }
+    if (preset === 'idle') {
+      const s = Math.sin(t * 2.1);
+      torsoY = s * 3 * driveGain;
+      torsoX = Math.sin(t * 1.05) * 4 * driveGain;
+      return { fy: m * 750 * driveGain * s, fx: m * 220 * driveGain * Math.sin(t * 1.05), fdiff: 0 };
+    }
+    if (preset === 'walk') {
+      const w = 2 * Math.PI * 1.85;
+      const bounce = Math.sin(w * t);
+      const swayStep = Math.sin(w * 0.5 * t);
+      torsoY = bounce * 9 * driveGain;
+      torsoX = swayStep * 11 * driveGain;
+      return { fy: m * 2600 * driveGain * bounce, fx: m * 950 * driveGain * swayStep, fdiff: 1100 * driveGain * Math.cos(w * 0.5 * t) };
+    }
+    if (preset === 'jog') {
+      const w = 2 * Math.PI * 2.75;
+      const bounce = Math.sin(w * t);
+      const swayStep = Math.sin(w * 0.5 * t);
+      torsoY = bounce * 15 * driveGain;
+      torsoX = swayStep * 8 * driveGain;
+      return { fy: m * 4600 * driveGain * bounce, fx: m * 780 * driveGain * swayStep, fdiff: 1450 * driveGain * Math.cos(w * 0.5 * t) };
+    }
+    // hop
+    const cycle = t % 1.4;
+    const hit = cycle > 0.65 && cycle < 0.78;
+    const lift = cycle < 0.65 ? -Math.sin((cycle / 0.65) * Math.PI) * 20 : 0;
+    torsoY = lift * driveGain;
+    torsoX = 0;
+    return { fy: (hit ? m * 14500 : (cycle < 0.65 ? -m * 1600 : 0)) * driveGain, fx: 0, fdiff: hit ? 800 * driveGain : 0 };
+  }
+
+  function stepPhysics(h) {
+    const m = PHYS.m0 * Math.pow(volume, 1.2);
+    const c = cBase + (thighOn ? PHYS.cThighExtra : 0);
+    const drv = driveForcing(simTime, m);
+
+    const kDrag = 460 * m;
+    function deriv(xp, vp) {
+      const fSpring = -stiffness * xp;
+      const fDamp = -c * vp;
+      let fWall = 0;
+      if (thighOn && xp > PHYS.thighWall) {
+        const pen = xp - PHYS.thighWall;
+        fWall += -PHYS.kThigh * pen - (vp > 0 ? PHYS.cThighWall * vp : 0);
+      }
+      if (xp < PHYS.backWall) {
+        const pen = xp - PHYS.backWall;
+        fWall += -PHYS.kBack * pen - (vp < 0 ? PHYS.cBack * vp : 0);
+      }
+      const fPull = dragging ? kDrag * (dragTargetX - xp) - 18 * m * vp : 0;
+      return [vp, (fSpring + fDamp + fWall + drv.fy + fPull) / m, fSpring, fDamp, fWall];
+    }
+
+    const [k1x, k1v] = deriv(x, vx);
+    const [k2x, k2v] = deriv(x + 0.5 * h * k1x, vx + 0.5 * h * k1v);
+    const [k3x, k3v] = deriv(x + 0.5 * h * k2x, vx + 0.5 * h * k2v);
+    const [k4x, k4v, fS, fD, fW] = deriv(x + h * k3x, vx + h * k3v);
+
+    x += (h / 6) * (k1x + 2 * k2x + 2 * k3x + k4x);
+    vx += (h / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+    lastFk = fS; lastFc = fD; lastFwall = fW;
+
+    // Lateral sway oscillator
+    const fSwayPull = dragging ? 420 * m * (dragTargetSway - sway) - 18 * m * vsway : 0;
+    const aSway = (-stiffness * 0.72 * sway - c * 0.8 * vsway + drv.fx + fSwayPull) / m;
+    vsway += aSway * h;
+    sway += vsway * h;
+
+    // Left-right differential phase lag
+    const aDiff = (-stiffness * 1.15 * diff - 11 * vdiff + drv.fdiff) / m;
+    vdiff += aDiff * h;
+    diff += vdiff * h;
+
+    // Contact detection & surface ripple excitation (14 Hz damped mode)
+    const touching = thighOn && x > PHYS.thighWall;
+    if (touching && !wasTouching) {
+      hits++;
+      contactFlash = 1.0;
+      const impactV = Math.max(0, vx);
+      vripple += impactV * 0.42;
+      if (impactV > 65) playThump(Math.min(1, impactV / 550), 1.38);
+    }
+    wasTouching = touching;
+
+    const aRipple = (-7700 * ripple - 22 * vripple) / m;
+    vripple += aRipple * h;
+    ripple += vripple * h;
+
+    contactFlash = Math.max(0, contactFlash - h * 3.8);
+    if (!dragging) peak = Math.max(peak, Math.abs(x));
+    simTime += h;
+  }
+
+  // ---------- Rendering: Rear View & Sagittal Side Profile ----------
+  function drawArrow(ctx, x1, y1, dx, dy, color, label) {
+    const len = Math.hypot(dx, dy);
+    if (len < 6) return;
+    const maxLen = 78;
+    const scale = len > maxLen ? maxLen / len : 1;
+    const ex = x1 + dx * scale;
+    const ey = y1 + dy * scale;
+    const ang = Math.atan2(ey - y1, ex - x1);
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - 9 * Math.cos(ang - 0.42), ey - 9 * Math.sin(ang - 0.42));
+    ctx.lineTo(ex - 9 * Math.cos(ang + 0.42), ey - 9 * Math.sin(ang + 0.42));
+    ctx.closePath();
+    ctx.fill();
+
+    if (label) {
+      const isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
+      ctx.font = '700 10px ' + cssVar('--font-mono');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const lx = ex + Math.cos(ang) * 14;
+      const ly = ey + Math.sin(ang) * 13;
+      const tw = ctx.measureText(label).width + 8;
+      ctx.fillStyle = isPaper ? 'rgba(255, 255, 255, 0.90)' : 'rgba(8, 5, 4, 0.86)';
+      ctx.beginPath();
+      if (ctx.roundRect) { ctx.roundRect(lx - tw / 2, ly - 8, tw, 16, 4); } else { ctx.rect(lx - tw / 2, ly - 8, tw, 16); }
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.fillText(label, lx, ly + 0.5);
+    }
+    ctx.restore();
+  }
+
+  function drawLobeRear(ctx, cx, cy, rw, rh, side, rippleAmt, isWire, isPaper) {
+    const rip = Math.sin(simTime * 68 + side * 0.9) * rippleAmt * 0.08;
+    const rx = rw * (1 + rip);
+    const ry = rh * (1 - rip * 0.6);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(side * 0.06 + sway * 0.0022);
+
+    ctx.beginPath();
+    ctx.moveTo(0, -ry);
+    ctx.bezierCurveTo(rx * 1.05, -ry * 0.95, rx * 1.22, -ry * 0.15, rx * 0.96, ry * 0.68);
+    ctx.bezierCurveTo(rx * 0.68, ry * 1.06, -rx * 0.56, ry * 1.08, -rx * 0.94, ry * 0.62);
+    ctx.bezierCurveTo(-rx * 1.18, -ry * 0.12, -rx * 0.98, -ry * 0.95, 0, -ry);
+    ctx.closePath();
+
+    if (isWire) {
+      ctx.fillStyle = isPaper ? 'rgba(171,61,24,0.12)' : 'rgba(255,159,112,0.12)';
+      ctx.fill();
+      ctx.strokeStyle = cssVar('--peach');
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Wireframe contour rings
+      ctx.strokeStyle = isPaper ? 'rgba(171,61,24,0.48)' : 'rgba(255,204,174,0.45)';
+      ctx.lineWidth = 1;
+      for (const f of [0.68, 0.36]) {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx * f, ry * f, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = cssVar('--gold');
+      ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+    } else {
+      const grad = ctx.createRadialGradient(-side * rx * 0.22, -ry * 0.34, rx * 0.12, 0, ry * 0.08, Math.max(rx, ry) * 1.18);
+      if (isPaper) {
+        grad.addColorStop(0, '#ffd8c2');
+        grad.addColorStop(0.55, '#eb9f7b');
+        grad.addColorStop(1, '#ba6240');
+      } else {
+        grad.addColorStop(0, '#ffe3d1');
+        grad.addColorStop(0.45, '#ffb38e');
+        grad.addColorStop(0.84, '#d97c59');
+        grad.addColorStop(1, '#8c452d');
+      }
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Specular rim light
+      ctx.fillStyle = 'rgba(255, 250, 244, 0.24)';
+      ctx.beginPath();
+      ctx.ellipse(-side * rx * 0.24, -ry * 0.36, rx * 0.28, ry * 0.16, -side * 0.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = isPaper ? 'rgba(117, 35, 9, 0.45)' : 'rgba(255, 232, 214, 0.42)';
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawSim() {
+    const { ctx, w, h } = setupHiDPI(simCanvas);
+    ctx.clearRect(0, 0, w, h);
+    const isPaper = document.documentElement.getAttribute('data-theme') === 'paper';
+
+    // Subtle engineering grid
+    const gridStep = 32;
+    ctx.strokeStyle = cssVar('--canvas-grid');
+    ctx.lineWidth = 1;
+    for (let gx = (w / 2) % gridStep; gx < w; gx += gridStep) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+    for (let gy = (h / 2) % gridStep; gy < h; gy += gridStep) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+    }
+
+    const cx = w / 2;
+    const baseY = h * 0.45;
+    const mmPx = 2.6;
+    const volScale = 0.84 + volume * 0.28;
+    const compress = Math.max(-0.22, Math.min(0.28, x / 55));
+
+    // Motion trail ribbon
+    if (showTrail && trail.length > 2) {
+      ctx.save();
+      for (let i = 1; i < trail.length; i++) {
+        const a = (i / trail.length) * 0.42;
+        ctx.strokeStyle = isPaper ? `rgba(171,61,24,${a * 1.35})` : `rgba(255,159,112,${a * 1.3})`;
+        ctx.lineWidth = 2.5 * (i / trail.length);
+        ctx.beginPath();
+        ctx.moveTo(trail[i - 1].px, trail[i - 1].py);
+        ctx.lineTo(trail[i].px, trail[i].py);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    let comX = cx, comY = baseY;
+
+    if (viewMode === 'rear') {
+      // Axis reference line
+      ctx.strokeStyle = cssVar('--canvas-axis');
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath(); ctx.moveTo(cx, 24); ctx.lineTo(cx, h - 24); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Pelvis / Torso mount bar
+      const barY = baseY - 102 * volScale * 0.65 + torsoY * 1.1;
+      const barX = cx + torsoX * 0.9;
+      ctx.strokeStyle = cssVar('--canvas-axis');
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(barX - 115 * volScale, barY);
+      ctx.lineTo(barX + 115 * volScale, barY);
+      ctx.stroke();
+      ctx.fillStyle = cssVar('--gold');
+      ctx.beginPath(); ctx.arc(barX, barY, 4.5, 0, Math.PI * 2); ctx.fill();
+
+      // Schematic spring line
+      const massY = baseY + x * mmPx + torsoY * 0.4;
+      const massX = cx + sway * 2.1 + torsoX * 0.35;
+      comX = massX; comY = massY;
+
+      if (wireframe) {
+        ctx.strokeStyle = cssVar('--gold');
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(barX, barY);
+        const coils = 7;
+        for (let i = 1; i < coils; i++) {
+          const t = i / coils;
+          ctx.lineTo(barX + (massX - barX) * t + (i % 2 === 0 ? -9 : 9), barY + (massY - barY) * t);
+        }
+        ctx.lineTo(massX, massY);
+        ctx.stroke();
+      }
+
+      // Thigh shelf pads & boundary line
+      const shelfY = baseY + PHYS.thighWall * mmPx + 74 * volScale;
+      if (thighOn) {
+        ctx.save();
+        // Boundary horizontal dashed line
+        ctx.strokeStyle = contactFlash > 0.05 ? cssVar('--coral') : (isPaper ? 'rgba(158, 33, 22, 0.72)' : 'rgba(255, 120, 107, 0.72)');
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath(); ctx.moveTo(cx - 210, shelfY); ctx.lineTo(cx + 210, shelfY); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Stylized thigh support cylinders
+        const tGlow = contactFlash * 0.45;
+        const padCol = isPaper ? `rgba(154, 72, 42, ${0.34 + tGlow})` : `rgba(235, 192, 166, ${0.30 + tGlow})`;
+        ctx.fillStyle = padCol;
+        ctx.strokeStyle = contactFlash > 0.05 ? cssVar('--coral') : cssVar('--border-strong');
+        ctx.lineWidth = 1.6;
+        for (const side of [-1, 1]) {
+          ctx.beginPath();
+          const rxPad = cx + side * 66 * volScale - 42 * volScale; if (ctx.roundRect) { ctx.roundRect(rxPad, shelfY, 84 * volScale, 68, [18, 18, 8, 8]); } else { ctx.rect(rxPad, shelfY, 84 * volScale, 68); }
+          ctx.fill();
+          ctx.stroke();
+        }
+        if (contactFlash > 0.02) {
+          ctx.strokeStyle = `rgba(255, 176, 138, ${contactFlash * 0.7})`;
+          ctx.lineWidth = 4 * contactFlash;
+          ctx.beginPath();
+          ctx.moveTo(cx - 110 * volScale, shelfY);
+          ctx.lineTo(cx + 110 * volScale, shelfY);
+          ctx.stroke();
+        }
+        ctx.font = '600 10px ' + cssVar('--font-mono');
+        ctx.fillStyle = cssVar('--coral');
+        ctx.textAlign = 'left';
+        ctx.fillText(I18N[curLang].thighShelfLabel, cx - 208, shelfY - 7);
+        ctx.restore();
+      }
+
+      // Soft cast shadow under lobes
+      const shadowY = baseY + 112 * volScale;
+      const shGrad = ctx.createRadialGradient(massX, shadowY, 10, massX, shadowY, 120 * volScale);
+      shGrad.addColorStop(0, isPaper ? 'rgba(72, 34, 16, 0.28)' : 'rgba(0, 0, 0, 0.65)');
+      shGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = shGrad;
+      ctx.beginPath();
+      ctx.ellipse(massX, shadowY, 125 * volScale * (1 + compress * 0.14), 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Volume-preserving squash and stretch
+      const rw = 58 * volScale * (1 + compress * 0.35);
+      const rh = 72 * volScale / (1 + compress * 0.32);
+      const gap = (45 + Math.abs(sway) * 0.1) * volScale;
+      const ripNorm = Math.max(-1, Math.min(1, ripple / 4));
+
+      drawLobeRear(ctx, massX - gap, massY + diff * 0.45, rw, rh, -1, ripNorm, wireframe, isPaper);
+      drawLobeRear(ctx, massX + gap, massY - diff * 0.45, rw, rh, 1, ripNorm, wireframe, isPaper);
+
+      // Subtle central cleft line when shaded
+      if (!wireframe) {
+        ctx.strokeStyle = isPaper ? 'rgba(92, 28, 10, 0.52)' : 'rgba(32, 11, 6, 0.68)';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(massX, massY - rh * 0.48);
+        ctx.quadraticCurveTo(massX + sway * 0.18, massY + 4, massX, massY + rh * 0.62);
+        ctx.stroke();
+      }
+    } else {
+      // SAGITTAL SIDE PROFILE VIEW
+      const anchorX = cx - 45;
+      const anchorY = baseY + torsoY * 0.9;
+      const massX = anchorX + 35 + x * mmPx * 1.15;
+      const massY = anchorY + 8 + sway * 1.5;
+      comX = massX; comY = massY;
+
+      // Vertical spine / pelvis reference
+      ctx.strokeStyle = cssVar('--canvas-axis');
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(anchorX - 30, anchorY - 115);
+      ctx.lineTo(anchorX - 30, anchorY + 130);
+      ctx.stroke();
+      ctx.fillStyle = cssVar('--gold');
+      ctx.beginPath(); ctx.arc(anchorX - 30, anchorY, 5, 0, Math.PI * 2); ctx.fill();
+
+      // Unilateral vertical thigh shelf wall
+      const wallX = anchorX + 35 + PHYS.thighWall * mmPx * 1.15 + 68 * volScale;
+      if (thighOn) {
+        ctx.fillStyle = isPaper ? 'rgba(154, 72, 42, 0.26)' : 'rgba(235, 192, 166, 0.22)';
+        ctx.fillRect(wallX, anchorY - 120, 56, 250);
+        ctx.strokeStyle = contactFlash > 0.05 ? cssVar('--coral') : (isPaper ? 'rgba(158, 33, 22, 0.78)' : 'rgba(255, 120, 107, 0.78)');
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath(); ctx.moveTo(wallX, anchorY - 120); ctx.lineTo(wallX, anchorY + 130); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = '600 10px ' + cssVar('--font-mono');
+        ctx.fillStyle = cssVar('--coral');
+        ctx.textAlign = 'left';
+        ctx.fillText(I18N[curLang].thighShelfLabel, wallX + 6, anchorY - 102);
+      }
+
+      // Spring schematic
+      if (wireframe) {
+        ctx.strokeStyle = cssVar('--gold');
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(anchorX - 30, anchorY);
+        for (let i = 1; i < 8; i++) {
+          const t = i / 8;
+          ctx.lineTo(anchorX - 30 + (massX - (anchorX - 30)) * t, anchorY + (i % 2 === 0 ? -10 : 10));
+        }
+        ctx.lineTo(massX, massY);
+        ctx.stroke();
+      }
+
+      // Cantilever dome profile
+      const rx = 76 * volScale * (1 - compress * 0.25);
+      const ry = 76 * volScale * (1 + compress * 0.22);
+      const rip = Math.sin(simTime * 68) * (ripple / 4) * 5;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(anchorX - 28, anchorY - ry * 1.15);
+      ctx.bezierCurveTo(
+        massX + rx * 0.65 + rip, anchorY - ry * 0.92,
+        massX + rx * 1.18 - rip, massY + ry * 0.12,
+        massX + rx * 0.55, massY + ry * 0.88
+      );
+      ctx.bezierCurveTo(
+        anchorX + 20, massY + ry * 1.15,
+        anchorX - 28, anchorY + ry * 1.05,
+        anchorX - 28, anchorY + ry * 0.85
+      );
+      ctx.closePath();
+
+      if (wireframe) {
+        ctx.fillStyle = isPaper ? 'rgba(171,61,24,0.12)' : 'rgba(255,159,112,0.13)';
+        ctx.fill();
+        ctx.strokeStyle = cssVar('--peach');
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      } else {
+        const sg = ctx.createRadialGradient(massX + rx * 0.1, massY - ry * 0.28, 10, massX, massY, Math.max(rx, ry) * 1.35);
+        if (isPaper) {
+          sg.addColorStop(0, '#ffd8c2');
+          sg.addColorStop(0.55, '#eb9f7b');
+          sg.addColorStop(1, '#ba6240');
+        } else {
+          sg.addColorStop(0, '#ffe3d1');
+          sg.addColorStop(0.46, '#ffb38e');
+          sg.addColorStop(0.84, '#d97c59');
+          sg.addColorStop(1, '#8c452d');
+        }
+        ctx.fillStyle = sg;
+        ctx.fill();
+        ctx.strokeStyle = isPaper ? 'rgba(117, 35, 9, 0.45)' : 'rgba(255, 232, 214, 0.42)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Center-of-mass crosshair
+    ctx.strokeStyle = isPaper ? 'rgba(20,12,8,0.72)' : 'rgba(255,249,245,0.82)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(comX - 8, comY); ctx.lineTo(comX + 8, comY);
+    ctx.moveTo(comX, comY - 8); ctx.lineTo(comX, comY + 8);
+    ctx.stroke();
+
+    // Drag tether indicator
+    if (dragging) {
+      const tx = viewMode === 'rear' ? cx + dragTargetSway * 2.1 : cx - 10 + dragTargetX * mmPx * 1.15;
+      const ty = viewMode === 'rear' ? baseY + dragTargetX * mmPx : baseY + 8 + dragTargetSway * 1.5;
+      ctx.strokeStyle = cssVar('--gold');
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(comX, comY); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = cssVar('--gold');
+      ctx.beginPath(); ctx.arc(tx, ty, 5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Force & velocity vectors
+    if (showVectors) {
+      const vecScaleF = 0.0052;
+      const vecScaleV = 0.14;
+      if (viewMode === 'rear') {
+        drawArrow(ctx, comX - 18, comY, 0, lastFk * vecScaleF, cssVar('--mint'), 'Fk');
+        drawArrow(ctx, comX + 18, comY, 0, vx * vecScaleV, cssVar('--gold'), 'v');
+        if (Math.abs(lastFwall) > 100) drawArrow(ctx, comX, comY, 0, lastFwall * vecScaleF * 0.45, cssVar('--coral'), 'Fc');
+      } else {
+        drawArrow(ctx, comX, comY - 18, lastFk * vecScaleF, 0, cssVar('--mint'), 'Fk');
+        drawArrow(ctx, comX, comY + 18, vx * vecScaleV, 0, cssVar('--gold'), 'v');
+        if (Math.abs(lastFwall) > 100) drawArrow(ctx, comX, comY, lastFwall * vecScaleF * 0.45, 0, cssVar('--coral'), 'Fc');
+      }
+    }
+
+    // Update motion trail
+    if (showTrail && !paused) {
+      trail.push({ px: comX, py: comY });
+      if (trail.length > 26) trail.shift();
+    }
+  }
+
+  function drawScope() {
+    const { ctx, w, h } = setupHiDPI(scopeCanvas);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 38, r: 10, t: 10, b: 12 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const yMin = -36, yMax = 36;
+    const toY = v => pad.t + ph * (1 - (v - yMin) / (yMax - yMin));
+
+    // Zero baseline
+    ctx.strokeStyle = cssVar('--canvas-axis');
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad.l, toY(0)); ctx.lineTo(w - pad.r, toY(0)); ctx.stroke();
+
+    ctx.font = '9.5px ' + cssVar('--font-mono');
+    ctx.fillStyle = cssVar('--text-dim');
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('+30', pad.l - 6, toY(30));
+    ctx.fillText('0', pad.l - 6, toY(0));
+    ctx.fillText('-30', pad.l - 6, toY(-30));
+
+    // Thigh boundary line
+    if (thighOn) {
+      const wy = toY(PHYS.thighWall);
+      ctx.strokeStyle = cssVar('--coral');
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(pad.l, wy); ctx.lineTo(w - pad.r, wy); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Ghost A/B trace
+    if (ghostTrace && ghostTrace.length > 1) {
+      ctx.strokeStyle = cssVar('--gold');
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ghostTrace.forEach((pt, i) => {
+        const px = pad.l + pw * (i / Math.max(1, SCOPE_LEN - 1));
+        if (i === 0) ctx.moveTo(px, toY(pt.x)); else ctx.lineTo(px, toY(pt.x));
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Live trace
+    if (scopeData.length > 1) {
+      const col = cssVar('--peach');
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      scopeData.forEach((pt, i) => {
+        const px = pad.l + pw * (i / (SCOPE_LEN - 1));
+        if (i === 0) ctx.moveTo(px, toY(pt.x)); else ctx.lineTo(px, toY(pt.x));
+      });
+      ctx.stroke();
+
+      // Contact event ticks
+      ctx.fillStyle = cssVar('--coral');
+      scopeData.forEach((pt, i) => {
+        if (pt.hit) {
+          const px = pad.l + pw * (i / (SCOPE_LEN - 1));
+          ctx.beginPath(); ctx.arc(px, toY(pt.x), 2.8, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+    }
+  }
+
+  // Main animation loop with fixed sub-stepped RK4 accumulator
+  let lastFrame = performance.now();
+  let accum = 0;
+  let sampleTick = 0;
+
+  function frame(now) {
+    const dtReal = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+    lastFrame = now;
+
+    if (!paused) {
+      accum += dtReal * timeScale;
+      const fixedH = 1 / 240;
+      let steps = 0;
+      while (accum >= fixedH && steps < 18) {
+        stepPhysics(fixedH);
+        accum -= fixedH;
+        steps++;
+        sampleTick++;
+        if (sampleTick % 4 === 0) {
+          scopeData.push({ x, hit: thighOn && x > PHYS.thighWall });
+          if (scopeData.length > SCOPE_LEN) scopeData.shift();
+          csvLog.push({ t: simTime, x, v: vx });
+          if (csvLog.length > 1200) csvLog.shift();
+        }
+      }
+    }
+
+    drawSim();
+    drawScope();
+    updateDerivedTelemetry();
+    requestAnimationFrame(frame);
+  }
+
+  // Scroll reveal observer
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Resize listener to keep HiDPI charts sharp
+  window.addEventListener('resize', () => {
+    drawFreqChart(freqHoverIdx);
+    drawImpChart(impHoverIdx);
+  });
+
+  // Language switcher wiring & boot
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+  const savedLang = localStorage.getItem('openketsu-lang');
+  const navLang = (navigator.language || 'en').toLowerCase();
+  const initLang = savedLang || (navLang.startsWith('ja') ? 'ja' : navLang.startsWith('zh') ? 'zh' : navLang.startsWith('ko') ? 'ko' : 'en');
+  applyTheme(savedTheme === 'paper' ? 'paper' : 'dark', true);
+  syncLabels();
+  setLang(initLang);
+  kick(PHYS.kickVel, 0);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
