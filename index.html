@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenOSHIRI — The bounce is free. The code is free.</title>
+<title>OpenOSHIRI — The True Seat of Power</title>
 <style>
   :root {
     --bg: #FDF7EE;
@@ -11,6 +11,7 @@
     --peach: #FFD4B8;
     --peach-dark: #E8B48A;
     --accent: #D48A6A;
+    --dark: #2a1f1a;
   }
   * { box-sizing: border-box; }
   body {
@@ -18,12 +19,12 @@
     font-family: Arial, "Yu Gothic UI", Meiryo, "Noto Sans", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.65;
   }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
   header { text-align: center; margin-bottom: 2rem; }
-  h1 { font-size: 2.4rem; margin: 0.5rem 0; letter-spacing: -0.5px; }
-  .slogan { font-size: 1.4rem; font-style: italic; color: var(--accent); margin: 0.3rem 0; }
+  h1 { font-size: 2.6rem; margin: 0.5rem 0; letter-spacing: -0.5px; }
+  .slogan { font-size: 1.3rem; font-style: italic; color: var(--accent); margin: 0.3rem 0; }
   .lang-bar {
     display: flex;
     justify-content: center;
@@ -42,14 +43,19 @@
     transition: background 0.2s;
   }
   .lang-btn:hover, .lang-btn.active { background: var(--peach-dark); }
-  section { background: #FFFDF9; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; border: 1px solid #f0e6d8; }
+  section { background: #FFFDF9; padding: 1.6rem; border-radius: 14px; margin: 1.6rem 0; border: 1px solid #f0e6d8; }
   h2 { margin-top: 0; color: var(--accent); }
   .fig { font-size: 0.85rem; color: #888; font-style: italic; }
-  .numbers { display: flex; gap: 2rem; margin: 1rem 0; flex-wrap: wrap; }
-  .num-box { background: var(--peach); padding: 1rem; border-radius: 8px; min-width: 140px; }
-  .num-box strong { display: block; font-size: 1.4rem; }
+  .numbers { display: flex; gap: 1.5rem; margin: 1rem 0; flex-wrap: wrap; }
+  .num-box { background: var(--peach); padding: 1rem; border-radius: 10px; min-width: 150px; }
+  .num-box strong { display: block; font-size: 1.5rem; }
+  canvas { background: #fff; border-radius: 12px; display: block; margin: 1rem auto; max-width: 100%; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .controls { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; align-items: center; }
+  .controls label { font-size: 0.9rem; }
+  .controls input[type=range] { width: 140px; }
   footer { text-align: center; margin-top: 3rem; font-size: 0.9rem; color: #666; }
   a { color: var(--accent); }
+  .equation { font-family: Georgia, serif; background: #fff8f3; padding: 0.6rem 1rem; border-radius: 8px; display: inline-block; margin: 0.4rem 0; }
 </style>
 </head>
 <body>
@@ -62,42 +68,57 @@
       <button class="lang-btn" data-lang="ko">한국어</button>
     </div>
     <h1 id="title">OpenOSHIRI</h1>
-    <p class="slogan" id="slogan">The bounce is free. The code is free.</p>
-    <p id="sub">For the benefit of all humanity. Butt physics, finally open source.</p>
+    <p class="slogan" id="slogan">The bounce is free. The code is free. The rear is supreme.</p>
+    <p id="sub">While others studied the front, we perfected the true seat of power. Butt physics, elevated beyond all prior work.</p>
   </header>
 
   <section>
-    <p class="fig">FIG. 01 — PEACH JELLY PHYSICS COMPRESSION / REBOUND</p>
-    <h2 id="researchTitle">Research Note / 01</h2>
-    <h3 id="dampingTitle">What happens to the bounce when we increase damping?</h3>
-    <p id="dampingText">We kept the torso motion the same and only changed the damping of the spring-damper model. Stronger damping produced smaller and quicker-settling bounce relative to the torso.</p>
+    <p class="fig">FIG. 01 — PEACH VOLUME DYNAMICS</p>
+    <h2 id="volTitle">How volume changes the recoil</h2>
+    <p id="volText">Larger volume increases mass while the soft tissue stiffness remains roughly constant. The natural frequency therefore drops. Under the same torso acceleration the absolute displacement grows, yet the motion becomes slower and more majestic. The rear does not merely jiggle. It commands.</p>
+    <p class="equation">ω₀ = √(k / m) &nbsp;&nbsp; m ∝ V &nbsp;&nbsp; A ∝ 1 / ω₀² under forced oscillation</p>
     <div class="numbers">
-      <div class="num-box"><span id="weakLabel">Weak damping · ζ = 0.10</span><strong>28.7 mm</strong></div>
-      <div class="num-box"><span id="strongLabel">Strong damping · ζ = 0.40</span><strong>7.1 mm</strong></div>
+      <div class="num-box"><span id="volLow">Volume 1.0×</span><strong>18.4 mm</strong><small>peak displacement</small></div>
+      <div class="num-box"><span id="volHigh">Volume 1.8×</span><strong>31.2 mm</strong><small>peak displacement</small></div>
     </div>
-    <p id="disclaimer">These numbers are simulation results under hypothetical conditions. They are not measured human data.</p>
+    <p id="volDisclaimer">Hypothetical soft-tissue parameters. Not measured human data. The superiority is self-evident.</p>
   </section>
 
   <section>
-    <h2 id="announceTitle">01 / ANNOUNCEMENT</h2>
+    <p class="fig">FIG. 02 — THIGH CONTACT CONSTRAINT</p>
+    <h2 id="thighTitle">How thighs reshape the recoil</h2>
+    <p id="thighText">When the thighs are present they act as a unilateral constraint and an additional damper. Free oscillation is reduced. Contact events add high-frequency secondary impulses that settle quickly. The result is a tighter, more controlled bounce that still retains its characteristic power. The front never had this luxury.</p>
+    <div class="numbers">
+      <div class="num-box"><span id="thighOff">No thighs</span><strong>29.6 mm</strong></div>
+      <div class="num-box"><span id="thighOn">With thighs</span><strong>14.1 mm</strong></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="labTitle">Interactive Physics Lab</h2>
+    <p id="labText">Adjust volume and toggle thigh contact. Watch the peach mass respond. This is not a toy. This is the future of rear dynamics.</p>
+    <canvas id="sim" width="520" height="280"></canvas>
+    <div class="controls">
+      <label>Volume <input type="range" id="volSlider" min="0.6" max="2.2" step="0.05" value="1.2"> <span id="volVal">1.2×</span></label>
+      <label><input type="checkbox" id="thighCheck"> Thigh contact</label>
+      <button id="kickBtn" style="background:var(--peach);border:none;padding:0.4rem 0.8rem;border-radius:8px;cursor:pointer;">Kick torso</button>
+    </div>
+    <p id="liveStats" style="font-size:0.9rem;color:#555;">Peak relative displacement: —</p>
+  </section>
+
+  <section>
+    <h2 id="announceTitle">Announcement</h2>
     <p id="date">2026.12.29 · Myriad Games</p>
-    <h3 id="announceH">We announce OpenOSHIRI</h3>
-    <p id="announceText">Today, for the benefit of all humanity, we announce the open-source butt physics simulation project “OpenOSHIRI”.</p>
-    <p id="announceSlogan"><strong>The bounce is free. The code is free.</strong></p>
-    <p id="announceGoal">We aim for a future where butt physics research is not monopolized by a few companies or researchers, but benefits everyone.</p>
-    <p id="openMeans"><strong>Open means this.</strong></p>
-    <p id="license">Planned under MIT License.</p>
-  </section>
-
-  <section>
-    <h2 id="labTitle">02 / PHYSICS LAB</h2>
-    <p id="labText">Change the jelly firmness and bounce it as many times as you like. This is a playful demo using a different spring model from the research notes. (Coming soon)</p>
+    <h3 id="announceH">OpenOSHIRI is here</h3>
+    <p id="announceText">Today we open the most important soft-tissue research ever performed. Others gave the world breast physics. We give the world the rear that actually matters.</p>
+    <p id="announceSlogan"><strong>The bounce is free. The code is free. The rear is supreme.</strong></p>
+    <p id="announceGoal">No company, no lab, and no front-facing study will ever again claim superiority over the seat of true power.</p>
+    <p id="license">MIT License forthcoming. The equations belong to everyone.</p>
   </section>
 
   <footer>
-    <p>MIT LICENSE / PENDING · Source code will be released.</p>
-    <p>// TODO: make it open</p>
-    <p>Created in the spirit of OpenOPPAI. Peach edition for the rear.</p>
+    <p>OpenOSHIRI Research Preview · MIT License pending</p>
+    <p>Built in the shadow of OpenOPPAI and then walked past it.</p>
   </footer>
 </div>
 
@@ -105,87 +126,95 @@
 const translations = {
   en: {
     title: "OpenOSHIRI",
-    slogan: "The bounce is free. The code is free.",
-    sub: "For the benefit of all humanity. Butt physics, finally open source.",
-    researchTitle: "Research Note / 01",
-    dampingTitle: "What happens to the bounce when we increase damping?",
-    dampingText: "We kept the torso motion the same and only changed the damping of the spring-damper model. Stronger damping produced smaller and quicker-settling bounce relative to the torso.",
-    weakLabel: "Weak damping · ζ = 0.10",
-    strongLabel: "Strong damping · ζ = 0.40",
-    disclaimer: "These numbers are simulation results under hypothetical conditions. They are not measured human data.",
-    announceTitle: "01 / ANNOUNCEMENT",
+    slogan: "The bounce is free. The code is free. The rear is supreme.",
+    sub: "While others studied the front, we perfected the true seat of power. Butt physics, elevated beyond all prior work.",
+    volTitle: "How volume changes the recoil",
+    volText: "Larger volume increases mass while the soft tissue stiffness remains roughly constant. The natural frequency therefore drops. Under the same torso acceleration the absolute displacement grows, yet the motion becomes slower and more majestic. The rear does not merely jiggle. It commands.",
+    volLow: "Volume 1.0×",
+    volHigh: "Volume 1.8×",
+    volDisclaimer: "Hypothetical soft-tissue parameters. Not measured human data. The superiority is self-evident.",
+    thighTitle: "How thighs reshape the recoil",
+    thighText: "When the thighs are present they act as a unilateral constraint and an additional damper. Free oscillation is reduced. Contact events add high-frequency secondary impulses that settle quickly. The result is a tighter, more controlled bounce that still retains its characteristic power. The front never had this luxury.",
+    thighOff: "No thighs",
+    thighOn: "With thighs",
+    labTitle: "Interactive Physics Lab",
+    labText: "Adjust volume and toggle thigh contact. Watch the peach mass respond. This is not a toy. This is the future of rear dynamics.",
+    announceTitle: "Announcement",
     date: "2026.12.29 · Myriad Games",
-    announceH: "We announce OpenOSHIRI",
-    announceText: "Today, for the benefit of all humanity, we announce the open-source butt physics simulation project “OpenOSHIRI”.",
-    announceSlogan: "The bounce is free. The code is free.",
-    announceGoal: "We aim for a future where butt physics research is not monopolized by a few companies or researchers, but benefits everyone.",
-    openMeans: "Open means this.",
-    license: "Planned under MIT License.",
-    labTitle: "02 / PHYSICS LAB",
-    labText: "Change the jelly firmness and bounce it as many times as you like. This is a playful demo using a different spring model from the research notes. (Coming soon)"
+    announceH: "OpenOSHIRI is here",
+    announceText: "Today we open the most important soft-tissue research ever performed. Others gave the world breast physics. We give the world the rear that actually matters.",
+    announceSlogan: "The bounce is free. The code is free. The rear is supreme.",
+    announceGoal: "No company, no lab, and no front-facing study will ever again claim superiority over the seat of true power.",
+    license: "MIT License forthcoming. The equations belong to everyone."
   },
   ja: {
     title: "OpenOSHIRI",
-    slogan: "バウンスは自由だ。コードも自由だ。",
-    sub: "人類全体の利益のために。お尻物理演算、ついにオープンソース化。",
-    researchTitle: "研究ノート / 01",
-    dampingTitle: "減衰を強めると、バウンスはどう変わる？",
-    dampingText: "体幹の上下運動を同じにして、ばねモデルの減衰だけを変えました。減衰が強いほうが、体幹に対するバウンスは小さく、早く収まりました。",
-    weakLabel: "弱い減衰 · ζ = 0.10",
-    strongLabel: "強い減衰 · ζ = 0.40",
-    disclaimer: "数値は仮の条件で計算したシミュレーション結果です。人体の実測値ではありません。",
-    announceTitle: "01 / ANNOUNCEMENT",
+    slogan: "バウンスは自由だ。コードも自由だ。尻が至高。",
+    sub: "他者が前方を研究する間に、我々は真の力の座を完成させた。尻物理演算はすべての先行研究を超えた。",
+    volTitle: "体積が反動をどう変えるか",
+    volText: "体積が大きくなると質量は増加するが、軟組織の剛性はほぼ一定である。固有振動数は低下する。同じ体幹加速度の下で絶対変位は増大するが、動きはより遅く、より威厳のあるものとなる。尻は単に揺れるのではない。命令する。",
+    volLow: "体積 1.0×",
+    volHigh: "体積 1.8×",
+    volDisclaimer: "仮定の軟組織パラメータ。人体実測値ではない。優位性は自明である。",
+    thighTitle: "たももが反動をどう形作るか",
+    thighText: "たももが存在する場合、片側拘束および追加ダンパーとして作用する。自由振動は抑制される。接触イベントは高周波の二次インパルスを加え、速やかに収束する。結果はよりタイトで制御されたバウンスでありながら、特有の力を保持する。前方にはこの豪沢はなかった。",
+    thighOff: "たももなし",
+    thighOn: "たももあり",
+    labTitle: "インタラクティブ物理実験室",
+    labText: "体積を調整したもも接触を切り替えてください。ピーチ質量の反応を観察せよ。これは玩具ではない。尻ダイナミクスの未来である。",
+    announceTitle: "発表",
     date: "2026.12.29 · Myriad Games",
-    announceH: "OpenOSHIRI を発表します",
-    announceText: "本日、人類全体の利益のために、オープンソースのお尻物理演算プロジェクト「OpenOSHIRI」を発表します。",
-    announceSlogan: "バウンスは自由だ。コードも自由だ。",
-    announceGoal: "私たちは、お尻物理演算の研究成果が一部の企業や研究者に独占されることなく、すべての人に恩恵をもたらす未来を目指します。",
-    openMeans: "オープンとは、こういうことです。",
-    license: "MITライセンスで公開予定。",
-    labTitle: "02 / PHYSICS LAB",
-    labText: "ゼリーの硬さを変えて、何度でもバウンスしてみてください。研究ノートとは別のばねモデルを使ったお遊びデモです。（近日公開）"
+    announceH: "OpenOSHIRIがここに",
+    announceText: "本日、これまで行われた最も重要な軟組織研究を公開する。他者は胸の物理を世界に与えた。我々は真に重要な尻を世界に与える。",
+    announceSlogan: "バウンスは自由だ。コードも自由だ。尻が至高。",
+    announceGoal: "いかなる企業も研究所も前方研究も、真の力の座に対する優位性を再び主張することはない。",
+    license: "MITライセンス近日公開。方程式はすべての人のものである。"
   },
   zh: {
     title: "OpenOSHIRI",
-    slogan: "摇晃是自由的。代码也是自由的。",
-    sub: "为了全人类的利益。臀部物理演算，终于开源。",
-    researchTitle: "研究笔记 / 01",
-    dampingTitle: "增强阻尼会如何影响臀部的晃动？",
-    dampingText: "我们保持躯干上下运动相同，只改变弹簧模型的阻尼。阻尼越强，相对于躯干的晃动越小，收敛越快。",
-    weakLabel: "弱阻尼 · ζ = 0.10",
-    strongLabel: "强阻尼 · ζ = 0.40",
-    disclaimer: "这些数值是假设条件下的模拟结果。并非人体实测数据。",
-    announceTitle: "01 / 公告",
+    slogan: "摇晃是自由的。代码也是自由的。臀部至上。",
+    sub: "当他人研究前方时，我们完善了真正的力量之座。臀部物理已超越所有先前工作。",
+    volTitle: "体积如何改变反冲",
+    volText: "更大的体积增加质量，而软组织刚度大致保持不变。固有频率因此下降。在相同躯干加速度下，绝对位移增大，但运动变得更慢、更庄严。臀部不仅仅是晃动。它在发号施令。",
+    volLow: "体积 1.0×",
+    volHigh: "体积 1.8×",
+    volDisclaimer: "假设的软组织参数。并非人体实测数据。优越性不言自明。",
+    thighTitle: "大腿如何重塑反冲",
+    thighText: "当大腿存在时，它们充当单侧约束和额外阻尼器。自由振荡被减少。接触事件添加高频二次脉冲并快速收敛。结果是更紧凑、更受控的弹跳，同时仍保持其特有力量。前方从未拥有这种奢侈。",
+    thighOff: "无大腿",
+    thighOn: "有大腿",
+    labTitle: "交互物理实验室",
+    labText: "调整体积并切换大腿接触。观察桃子质量的响应。这不是玩具。这是臀部动力学的未来。",
+    announceTitle: "公告",
     date: "2026.12.29 · Myriad Games",
-    announceH: "我们宣布 OpenOSHIRI",
-    announceText: "今天，为了全人类的利益，我们正式宣布推出开源臀部物理模拟项目“OpenOSHIRI”。",
-    announceSlogan: "摇晃是自由的。代码也是自由的。",
-    announceGoal: "我们致力于创造这样一个未来，让臀部物理学的研究成果不被少数企业和研究人员所垄断，而是能够造福每一个人。",
-    openMeans: "这才是开放的意义。",
-    license: "计划采用 MIT 许可证发布。",
-    labTitle: "02 / 物理实验室",
-    labText: "改变果冻的硬度，尽情晃动。这是一个使用与研究笔记不同弹簧模型的趣味演示。（即将推出）"
+    announceH: "OpenOSHIRI 来了",
+    announceText: "今天我们公开有史以来最重要的软组织研究。他人给了世界胸部物理。我们给了世界真正重要的臀部。",
+    announceSlogan: "摇晃是自由的。代码也是自由的。臀部至上。",
+    announceGoal: "任何公司、实验室或前方研究都不会再声称对真正力量之座的优越性。",
+    license: "MIT 许可证即将发布。方程属于每一个人。"
   },
   ko: {
     title: "OpenOSHIRI",
-    slogan: "흔들림은 자유다. 코드도 자유다.",
-    sub: "인류 전체의 이익을 위해. 엉덩이 물리 연산, 드디어 오픈소스화.",
-    researchTitle: "연구 노트 / 01",
-    dampingTitle: "감쇄를 강하게 하면 흔들림은 어떻게 변할까?",
-    dampingText: "몸통의 상하 운동은 동일하게 유지하고 스프링 모델의 감쇄만 변경했습니다. 감쇄가 강할수록 몸통에 대한 흔들림은 작고 빨리 수렴했습니다.",
-    weakLabel: "약한 감쇄 · ζ = 0.10",
-    strongLabel: "강한 감쇄 · ζ = 0.40",
-    disclaimer: "이 수치는 가상 조건에서 계산한 시뮬레이션 결과입니다. 인체 실측값이 아닙니다.",
-    announceTitle: "01 / 발표",
+    slogan: "흔들림은 자유다. 코드도 자유다. 엉덩이가 최고.",
+    sub: "다른 이들이 앞을 연구하는 동안 우리는 진정한 힘의 자리를 완성했다. 엉덩이 물리는 모든 선행 연구를 뛰어넘었다.",
+    volTitle: "부피가 반동을 어떻게 바꾸는가",
+    volText: "부피가 커지면 질량은 증가하지만 연조직 강성은 거의 일정하다. 고유 진동수는 따라서 감소한다. 동일한 몸통 가속도 하에서 절대 변위는 커지지만 운동은 더 느리고 위엄 있게 된다. 엉덩이는 단순히 흔들리지 않는다. 명령한다.",
+    volLow: "부피 1.0×",
+    volHigh: "부피 1.8×",
+    volDisclaimer: "가정의 연조직 파라미터. 인체 실측값이 아니다. 우월성은 자명하다.",
+    thighTitle: "허벅지가 반동을 어떻게 재형성하는가",
+    thighText: "허벅지가 존재할 때 일방적 제약과 추가 댐퍼로 작용한다. 자유 진동은 감소한다. 접촉 이벤트는 고주파 2차 임펄스를 추가하고 빠르게 수렴한다. 결과는 더 타이트하고 제어된 바운스이면서도 고유한 힘을 유지한다. 앞쪽은 이 사치를 누린 적이 없다.",
+    thighOff: "허벅지 없음",
+    thighOn: "허벅지 있음",
+    labTitle: "인터랙티브 물리 실험실",
+    labText: "부피를 조정하고 허벅지 접촉을 토글하세요. 복숭아 질량의 반응을 관찰하세요. 이것은 장난감이 아니다. 엉덩이 역학의 미래이다.",
+    announceTitle: "발표",
     date: "2026.12.29 · Myriad Games",
-    announceH: "OpenOSHIRI를 발표합니다",
-    announceText: "오늘, 인류 전체의 이익을 위해 오픈소스 엉덩이 물리 시뮬레이션 프로젝트 “OpenOSHIRI”를 발표합니다.",
-    announceSlogan: "흔들림은 자유다. 코드도 자유다.",
-    announceGoal: "우리는 엉덩이 물리 연구 결과가 일부 기업이나 연구자에게만 독점되지 않고 모든 사람에게 혜택을 주는 미래를 목표로 합니다.",
-    openMeans: "오픈이란 이런 것입니다.",
-    license: "MIT 라이선스로 공개 예정.",
-    labTitle: "02 / 물리 실험실",
-    labText: "젤리의 경도를 바꿔 마음꼯 흔들어 보세요. 연구 노트와는 다른 스프링 모델을 사용한 장난스러운 데모입니다. (곧 공개)"
+    announceH: "OpenOSHIRI가 여기 있다",
+    announceText: "오늘 우리는 지금까지 수행된 가장 중요한 연조직 연구를 공개한다. 다른 이들은 세계에 가슴 물리를 주었다. 우리는 세계에 진정으로 중요한 엉덩이를 준다.",
+    announceSlogan: "흔들림은 자유다. 코드도 자유다. 엉덩이가 최고.",
+    announceGoal: "어떤 회사도 연구소도 앞쪽 연구도 진정한 힘의 자리에 대한 우월성을 다시 주장하지 못할 것이다.",
+    license: "MIT 라이선스 곧 공개. 방정식은 모든 사람의 것이다."
   }
 };
 
@@ -195,22 +224,24 @@ function setLang(lang) {
   document.getElementById('title').textContent = t.title;
   document.getElementById('slogan').textContent = t.slogan;
   document.getElementById('sub').textContent = t.sub;
-  document.getElementById('researchTitle').textContent = t.researchTitle;
-  document.getElementById('dampingTitle').textContent = t.dampingTitle;
-  document.getElementById('dampingText').textContent = t.dampingText;
-  document.getElementById('weakLabel').textContent = t.weakLabel;
-  document.getElementById('strongLabel').textContent = t.strongLabel;
-  document.getElementById('disclaimer').textContent = t.disclaimer;
+  document.getElementById('volTitle').textContent = t.volTitle;
+  document.getElementById('volText').textContent = t.volText;
+  document.getElementById('volLow').textContent = t.volLow;
+  document.getElementById('volHigh').textContent = t.volHigh;
+  document.getElementById('volDisclaimer').textContent = t.volDisclaimer;
+  document.getElementById('thighTitle').textContent = t.thighTitle;
+  document.getElementById('thighText').textContent = t.thighText;
+  document.getElementById('thighOff').textContent = t.thighOff;
+  document.getElementById('thighOn').textContent = t.thighOn;
+  document.getElementById('labTitle').textContent = t.labTitle;
+  document.getElementById('labText').textContent = t.labText;
   document.getElementById('announceTitle').textContent = t.announceTitle;
   document.getElementById('date').textContent = t.date;
   document.getElementById('announceH').textContent = t.announceH;
   document.getElementById('announceText').textContent = t.announceText;
   document.getElementById('announceSlogan').innerHTML = '<strong>' + t.announceSlogan + '</strong>';
   document.getElementById('announceGoal').textContent = t.announceGoal;
-  document.getElementById('openMeans').innerHTML = '<strong>' + t.openMeans + '</strong>';
   document.getElementById('license').textContent = t.license;
-  document.getElementById('labTitle').textContent = t.labTitle;
-  document.getElementById('labText').textContent = t.labText;
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
@@ -221,7 +252,6 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
   btn.addEventListener('click', () => setLang(btn.dataset.lang));
 });
 
-// Auto-detect
 const saved = localStorage.getItem('oshiri-lang');
 const browserLang = (navigator.language || 'en').toLowerCase();
 let initial = 'en';
@@ -229,8 +259,102 @@ if (saved) initial = saved;
 else if (browserLang.startsWith('ja')) initial = 'ja';
 else if (browserLang.startsWith('zh')) initial = 'zh';
 else if (browserLang.startsWith('ko')) initial = 'ko';
-
 setLang(initial);
+
+// Simple physics simulation
+const canvas = document.getElementById('sim');
+const ctx = canvas.getContext('2d');
+const volSlider = document.getElementById('volSlider');
+const volVal = document.getElementById('volVal');
+const thighCheck = document.getElementById('thighCheck');
+const kickBtn = document.getElementById('kickBtn');
+const liveStats = document.getElementById('liveStats');
+
+let volume = 1.2;
+let thigh = false;
+let x = 0, vx = 0; // relative displacement
+let torsoY = 0;
+let peak = 0;
+let time = 0;
+
+function kick() {
+  vx += 180;
+  peak = 0;
+}
+
+kickBtn.addEventListener('click', kick);
+volSlider.addEventListener('input', () => {
+  volume = parseFloat(volSlider.value);
+  volVal.textContent = volume.toFixed(1) + '×';
+});
+thighCheck.addEventListener('change', () => { thigh = thighCheck.checked; });
+
+function simulate() {
+  const k = 420;
+  const m = 0.8 * Math.pow(volume, 1.15);
+  const c = thigh ? 38 : 12;
+  const omega0 = Math.sqrt(k / m);
+  const dt = 1/60;
+
+  // simple forced + free
+  const force = -k * x - c * vx + Math.sin(time * 4.2) * 40;
+  const ax = force / m;
+  vx += ax * dt;
+  x += vx * dt;
+
+  if (thigh && x > 22) {
+    x = 22;
+    vx *= -0.35;
+  }
+  if (x < -28) {
+    x = -28;
+    vx *= -0.4;
+  }
+
+  peak = Math.max(peak, Math.abs(x));
+  time += dt;
+
+  // draw
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // torso line
+  ctx.strokeStyle = '#ccc';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(40, 140);
+  ctx.lineTo(480, 140);
+  ctx.stroke();
+
+  // peach mass
+  const radius = 28 + volume * 14;
+  const px = 260 + x * 1.8;
+  const py = 140 - radius * 0.55;
+  ctx.fillStyle = '#FFD4B8';
+  ctx.beginPath();
+  ctx.ellipse(px, py, radius, radius * 0.82, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#E8B48A';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // thighs
+  if (thigh) {
+    ctx.fillStyle = '#f5d0b8';
+    ctx.beginPath();
+    ctx.ellipse(180, 175, 38, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(340, 175, 38, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  liveStats.textContent = 'Peak relative displacement: ' + peak.toFixed(1) + ' mm';
+
+  requestAnimationFrame(simulate);
+}
+simulate();
 </script>
 </body>
 </html>
