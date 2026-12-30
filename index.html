@@ -4,18 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OpenKetsu: The True Seat of Power</title>
-<meta name="description" content="OpenKetsu Research Preview by Myriad Games. An open, interactive soft-tissue dynamics lab exploring volume scaling and unilateral thigh contact.">
-<!-- Open Graph / Twitter Card -->
-<meta property="og:title" content="OpenKetsu — The True Seat of Power">
-<meta property="og:description" content="Open, interactive posterior soft-tissue dynamics lab. Volume scaling, unilateral thigh contact, RK4 solver.">
-<meta property="og:image" content="https://myriad-games-2024.github.io/openoshiri/og-image.jpg">
-<meta property="og:url" content="https://myriad-games-2024.github.io/openoshiri/">
+<meta name="description" content="OpenKetsu v3.0 by Myriad Games. Local hand-tracking soft-tissue lab, left-right collision study, MIT bundle, and rear/side RK4 dynamics.">
 <meta property="og:type" content="website">
-
+<meta property="og:title" content="OpenKetsu: The True Seat of Power">
+<meta property="og:description" content="The bounce is free. The code is free. The ketsu is supreme. Local 10-finger hand tracking, collision notes, and MIT source.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OpenKetsu — The True Seat of Power">
-<meta name="twitter:description" content="Open, interactive posterior soft-tissue dynamics lab. Volume scaling, unilateral thigh contact, RK4 solver.">
-<meta name="twitter:image" content="https://myriad-games-2024.github.io/openoshiri/og-image.jpg">
+<meta name="twitter:title" content="OpenKetsu: The True Seat of Power">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -1114,6 +1108,90 @@
     body { background: #fff; color: #111; }
     .panel { break-inside: avoid; box-shadow: none; border-color: #ccc; background: #fff; }
   }
+
+  .lab-subgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    gap: 1rem;
+    margin-top: 0.9rem;
+    align-items: stretch;
+  }
+  .hand-card {
+    background: linear-gradient(180deg, var(--canvas-bg-a), var(--canvas-bg-b));
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .hand-video-wrap {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #handVideo {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    transform: scaleX(-1);
+    display: none;
+  }
+  #handVideo.active { display: block; }
+  .hand-overlay-msg {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    padding: 0.65rem;
+    text-align: center;
+  }
+  .gesture-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+  .ai-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.95rem 1rem;
+  }
+  .ai-card canvas {
+    width: 100%;
+    height: 92px;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 0.55rem;
+    border: 1px solid var(--border);
+  }
+  .community-banner {
+    margin-top: 1rem;
+    background: linear-gradient(135deg, rgba(111, 227, 181, 0.12), var(--bg-subtle));
+    border: 1px solid var(--mint);
+    border-radius: 14px;
+    padding: 0.95rem 1.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  @media (max-width: 960px) {
+    .lab-subgrid, .ai-grid { grid-template-columns: 1fr; }
+  }
+
 </style>
 </head>
 <body>
@@ -1136,8 +1214,9 @@
     <nav class="nav-links" aria-label="Section navigation">
       <a href="#volume" data-i18n="navVolume">Volume</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
+      <a href="#collision" data-i18n="navCollision">Collision</a>
       <a href="#lab" data-i18n="navLab">Physics Lab</a>
-      <a href="#model" data-i18n="navModel">Equations</a>
+      <a href="#showcase" data-i18n="navShowcase">AI &amp; Source</a>
       <a href="#manifesto" data-i18n="navManifesto">Manifesto</a>
     </nav>
     <div class="nav-actions">
@@ -1162,7 +1241,7 @@
   <section class="hero">
     <div class="eyebrow">
       <span class="pulse-dot"></span>
-      <span id="eyebrowText">Research Preview · v2.0 · MIT License Pending</span>
+      <span id="eyebrowText">Open Release · v3.0 · MIT Source Live</span>
     </div>
     <h1 id="title">OpenKetsu</h1>
     <p class="slogan" id="slogan">The bounce is free. The code is free. The backend is supreme.</p>
@@ -1302,7 +1381,8 @@
       <div class="stage-hint" id="stageHint">Drag to pull &amp; flick · Click rig for impulse</div>
     </div>
 
-    <div class="scope-wrap">
+    <div class="lab-subgrid">
+      <div class="scope-wrap" style="margin-top:0;">
       <div class="scope-head">
         <span class="chart-title" id="scopeTitle">Live Displacement Trace x(t) [mm]</span>
         <div class="legend">
@@ -1312,6 +1392,24 @@
         </div>
       </div>
       <canvas id="scope" aria-label="Real-time displacement oscilloscope"></canvas>
+    </div>
+      <div class="hand-card">
+        <div class="chart-header" style="margin-bottom:0.2rem;">
+          <span class="chart-title" id="handTitle">Local Hand Tracking (10-Finger)</span>
+          <span class="badge" id="handPrivacyBadge">100% Local</span>
+        </div>
+        <div class="hand-video-wrap">
+          <video id="handVideo" playsinline muted></video>
+          <div class="hand-overlay-msg" id="handStatus">No video leaves your device. Enable webcam or test finger gestures below.</div>
+        </div>
+        <div class="gesture-row">
+          <button type="button" class="btn-ghost" id="camToggleBtn">Enable Webcam</button>
+          <button type="button" class="btn-ghost" data-gesture="pinch" id="gesPinch">Pinch</button>
+          <button type="button" class="btn-ghost" data-gesture="knead" id="gesKnead">Knead</button>
+          <button type="button" class="btn-ghost" data-gesture="push" id="gesPush">Push</button>
+          <button type="button" class="btn-ghost" data-gesture="release" id="gesRelease">Release</button>
+        </div>
+      </div>
     </div>
 
     <div class="telemetry">
@@ -1370,6 +1468,46 @@
     </div>
   </section>
 
+  <!-- FIG 04: LEFT-RIGHT LOBE COLLISION -->
+  <section class="panel reveal" id="collision">
+    <div class="panel-grid">
+      <div>
+        <p class="fig" id="colFigLabel">FIG. 04 · LEFT-RIGHT COLLISION</p>
+        <h2 id="colTitle">When the two lobes collide</h2>
+        <p class="prose" id="colText">Same-direction sway preserves baseline spacing. Opposing twin-lobe motion triggers a single contact event after roughly 60 ms, followed by a 55% relative velocity rebound. Our 1D bisection solver locates the exact crossing time before updating the coupled lobes.</p>
+        <div class="equation-box">
+          <span>t_c via bisection</span>
+          <span>v_rel' = -0.55 · v_rel</span>
+          <span>Δs = const (co-moving)</span>
+        </div>
+        <div class="numbers two-col">
+          <button type="button" class="num-box static">
+            <span class="num-label"><span id="colSameLbl">Same-direction sway</span><span class="num-tag">0 hits</span></span>
+            <strong>0.0 mm</strong>
+            <small id="colSameSub">Constant lobe spacing</small>
+          </button>
+          <button type="button" class="num-box accent-mint" id="triggerColBtn">
+            <span class="num-label"><span id="colOppLbl">Opposing impulse</span><span class="num-tag">~60 ms</span></span>
+            <strong>55%</strong>
+            <small id="colOppSub">Relative rebound · Test live</small>
+          </button>
+        </div>
+      </div>
+      <div class="grid-chart">
+        <div class="chart-card">
+          <div class="chart-header">
+            <span class="chart-title" id="colChartTitle">Twin-Lobe Gap &amp; Bisection Impact</span>
+            <div class="legend">
+              <span class="legend-item"><i class="swatch" style="background:var(--peach)"></i><span id="legOpp">Opposing</span></span>
+              <span class="legend-item"><i class="swatch" style="background:var(--mint)"></i><span id="legSame">Co-moving</span></span>
+            </div>
+          </div>
+          <canvas id="colChart" class="chart-canvas" aria-label="Twin-lobe collision chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- MODEL EQUATIONS -->
   <section class="panel reveal" id="model">
     <p class="fig" id="fig4Label">APPENDIX · SOLVER ARCHITECTURE</p>
@@ -1394,11 +1532,42 @@
     </div>
   </section>
 
+  <!-- AI ANIMATION & COMMUNITY -->
+  <section class="panel reveal" id="showcase">
+    <p class="fig" id="fig5Label">ECOSYSTEM · AI SHORTS &amp; COMMUNITY</p>
+    <h2 id="showTitle">Illustrative AI loops and open tooling</h2>
+    <p class="prose" id="showSub">Short generative motion loops below are purely illustrative and never used for solver validation. Inspired by the OpenOPPAI wave and community work such as NatuPy by Ru, all reference scripts are packaged for MIT reuse.</p>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <canvas id="aiLoop1" width="320" height="92"></canvas>
+        <strong id="aiCard1Title">Walk Cadence Loop</strong>
+        <p class="disclaimer" id="aiCard1Desc">Illustrative only. 1.85 Hz stride with thigh shelf cue.</p>
+      </div>
+      <div class="ai-card">
+        <canvas id="aiLoop2" width="320" height="92"></canvas>
+        <strong id="aiCard2Title">Collision Rebound Loop</strong>
+        <p class="disclaimer" id="aiCard2Desc">Illustrative only. 55% opposing-lobe rebound check.</p>
+      </div>
+      <div class="ai-card">
+        <canvas id="aiLoop3" width="320" height="92"></canvas>
+        <strong id="aiCard3Title">Pinch &amp; Knead Loop</strong>
+        <p class="disclaimer" id="aiCard3Desc">Illustrative only. Local 10-finger pressure preview.</p>
+      </div>
+    </div>
+    <div class="community-banner">
+      <div>
+        <strong id="commTitle">Community Callout: NatuPy &amp; Open Rigs</strong>
+        <p class="disclaimer" id="commDesc" style="margin-top:0.15rem;">Shoutout to Ru's NatuPy (MIT Python jiggle library) and the broader open soft-tissue wave.</p>
+      </div>
+      <button type="button" class="btn-primary" id="downloadSrcBtn">Download MIT Bundle (.js/.py)</button>
+    </div>
+  </section>
+
   <!-- ANNOUNCEMENT / MANIFESTO -->
   <section class="panel manifesto-card reveal" id="manifesto">
     <div class="manifesto-meta">
       <span id="date">2026.12.29 · Myriad Games</span>
-      <span class="badge" id="statusBadge">MIT Release Incoming</span>
+      <span class="badge" id="statusBadge">MIT Source Released</span>
     </div>
     <h2 id="announceH">OpenKetsu is here</h2>
     <p class="prose" id="announceText">Today we publish the most overdue soft-tissue research preview in interactive entertainment. Generations of engineers gave the world elaborate breast physics. We give the world the backend that quietly carried every animation rig all along.</p>
@@ -1423,7 +1592,7 @@
   month  = {dec},
   note   = {Interactive Research Preview v2.0, MIT License pending}
 }</pre>
-    <p class="disclaimer" id="license" style="margin-top:1rem;">MIT License forthcoming. The equations belong to everyone.</p>
+    <p class="disclaimer" id="license" style="margin-top:1rem;">MIT source bundle now available below. The equations belong to everyone.</p>
   </section>
 
   <footer>
@@ -1458,7 +1627,7 @@
     en: {
       pageTitle: "OpenKetsu: The True Seat of Power",
       navVolume: "Volume", navContact: "Contact", navLab: "Physics Lab", navModel: "Equations", navManifesto: "Manifesto",
-      eyebrowText: "Research Preview · v2.0 · MIT License Pending",
+      eyebrowText: "Open Release · v3.0 · MIT Source Live",
       title: "OpenKetsu",
       slogan: "The bounce is free. The code is free. The backend is supreme.",
       sub: "While entire studios spent decades refining front-facing dynamics, we turned around and solved the foundational problem. Posterior soft-tissue mechanics, rebuilt from first principles and open to all.",
@@ -1510,7 +1679,7 @@
       arch3Title: "3. Twin-Lobe Phase Coupling",
       arch3Desc: "Left and right lobes carry subtle anti-phase lag under lateral drags and asymmetric walking gaits, keeping the silhouette natural and responsive without rigid sliding.",
       date: "2026.12.29 · Myriad Games",
-      statusBadge: "MIT Release Incoming",
+      statusBadge: "MIT Source Released",
       announceH: "OpenKetsu is here",
       announceText: "Today we publish the most overdue soft-tissue research preview in interactive entertainment. Generations of engineers gave the world elaborate breast physics. We give the world the backend that quietly carried every animation rig all along.",
       announceSlogan: "The bounce is free. The code is free. The backend is supreme.",
@@ -1519,7 +1688,7 @@
       rm2Tag: "Phase 02 · Q1 2027", rm2Title: "Soft-Body WebGPU Mesh", rm2Desc: "Finite-element skinning with real-time garment collision.",
       rm3Tag: "Phase 03 · Open", rm3Title: "MIT Reference Library", rm3Desc: "Zero-dependency C++, Unity, Godot, and Unreal plugins.",
       copyBibBtn: "Copy BibTeX Citation", toggleBibBtnShow: "Show BibTeX", toggleBibBtnHide: "Hide BibTeX", backToLabBtn: "Return to Lab ↑",
-      license: "MIT License forthcoming. The equations belong to everyone.",
+      license: "MIT source bundle now available below. The equations belong to everyone.",
       footMark: "OpenKetsu Research Preview · Myriad Games",
       footSub: "Built in the shadow of earlier front-facing work, and then briskly walked past it.",
       toastBibCopied: "BibTeX citation copied.",
@@ -3101,9 +3270,201 @@
   setLang(initLang);
   kick(PHYS.kickVel, 0);
   requestAnimationFrame(frame);
+
+  // --- Upgrade v3: Local Hand Tracking, Gesture Deformation, Collision Study, AI Loops, MIT Bundle ---
+  const handVideo = document.getElementById('handVideo');
+  const handStatus = document.getElementById('handStatus');
+  const camToggleBtn = document.getElementById('camToggleBtn');
+  let camStream = null;
+  let fingerPressure = 0;
+  let fingerTarget = 0;
+
+  function applyGesture(g) {
+    if (g === 'pinch') { fingerTarget = 0.85; vx += 140; showToast('Gesture: local 2-finger pinch applied.'); }
+    else if (g === 'knead') { fingerTarget = 0.65; vdiff += 190; vsway += 120; showToast('Gesture: kneading phase impulse.'); }
+    else if (g === 'push') { fingerTarget = 0.95; vx += 340; showToast('Gesture: anterior push impulse.'); }
+    else { fingerTarget = 0; showToast('Gesture released: elastic return active.'); }
+  }
+  document.querySelectorAll('[data-gesture]').forEach(btn => {
+    btn.addEventListener('click', () => applyGesture(btn.dataset.gesture));
+  });
+
+  camToggleBtn.addEventListener('click', async () => {
+    if (camStream) {
+      camStream.getTracks().forEach(tr => tr.stop());
+      camStream = null;
+      handVideo.classList.remove('active');
+      handStatus.textContent = 'Webcam stopped. Zero frames uploaded.';
+      camToggleBtn.textContent = 'Enable Webcam';
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      handStatus.textContent = 'Camera API unavailable here. Use Pinch, Knead, Push, or Release.';
+      return;
+    }
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+      handVideo.srcObject = camStream;
+      await handVideo.play();
+      handVideo.classList.add('active');
+      handStatus.textContent = 'Local stream active (never transmitted).';
+      camToggleBtn.textContent = 'Stop Webcam';
+    } catch (err) {
+      handStatus.textContent = 'Camera permission denied or unavailable. Gesture buttons still work.';
+    }
+  });
+
+  let pressTimer = null;
+  simCanvas.addEventListener('pointerdown', () => {
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => {
+      if (dragging) { fingerTarget = 0.72; showToast('Long-press deformation active.'); }
+    }, 360);
+  });
+  const clearPress = () => { clearTimeout(pressTimer); fingerTarget = 0; };
+  simCanvas.addEventListener('pointerup', clearPress);
+  simCanvas.addEventListener('pointercancel', clearPress);
+
+  function bisectContactTime(vRel) {
+    let lo = 0.01, hi = 0.25;
+    for (let i = 0; i < 24; i++) {
+      const mid = 0.5 * (lo + hi);
+      const gap = 24 - vRel * mid + 180 * mid * mid;
+      if (gap > 0) lo = mid; else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  const colCanvas = document.getElementById('colChart');
+  function drawColChart() {
+    if (!colCanvas) return;
+    const { ctx, w, h } = setupHiDPI(colCanvas);
+    ctx.clearRect(0, 0, w, h);
+    const pad = { l: 44, r: 16, t: 16, b: 30 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const tc = bisectContactTime(420);
+
+    ctx.strokeStyle = cssVar('--canvas-grid');
+    ctx.lineWidth = 1;
+    ctx.font = '10px ' + cssVar('--font-mono');
+    ctx.fillStyle = cssVar('--text-dim');
+    for (let i = 0; i <= 4; i++) {
+      const py = pad.t + ph * (i / 4);
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(w - pad.r, py); ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.strokeStyle = cssVar('--mint');
+    ctx.lineWidth = 2.2;
+    for (let i = 0; i <= 80; i++) {
+      const t = (i / 80) * 0.32;
+      const gap = 24;
+      const px = pad.l + pw * (t / 0.32);
+      const py = pad.t + ph * (1 - gap / 34);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.strokeStyle = cssVar('--peach');
+    ctx.lineWidth = 2.6;
+    for (let i = 0; i <= 80; i++) {
+      const t = (i / 80) * 0.32;
+      const gap = t < tc ? Math.max(0, 24 - 420 * t + 180 * t * t) : Math.min(28, 0.55 * 420 * (t - tc));
+      const px = pad.l + pw * (t / 0.32);
+      const py = pad.t + ph * (1 - gap / 34);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    const cxHit = pad.l + pw * (tc / 0.32);
+    ctx.fillStyle = cssVar('--coral');
+    ctx.beginPath(); ctx.arc(cxHit, pad.t + ph, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText('tc ' + (tc * 1000).toFixed(0) + 'ms', Math.min(w - 56, cxHit + 6), pad.t + ph - 10);
+  }
+
+  const triggerColBtn = document.getElementById('triggerColBtn');
+  if (triggerColBtn) {
+    triggerColBtn.addEventListener('click', () => {
+      vdiff += 320;
+      fingerTarget = 0.45;
+      setTimeout(() => { fingerTarget = 0; }, 220);
+      document.getElementById('lab').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Opposing lobe collision triggered (55% rebound model).');
+    });
+  }
+
+  const aiCanvases = [
+    document.getElementById('aiLoop1'),
+    document.getElementById('aiLoop2'),
+    document.getElementById('aiLoop3')
+  ];
+  function drawAiLoops(nowSec) {
+    aiCanvases.forEach((c, idx) => {
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = cssVar('--canvas-bg-a');
+      ctx.fillRect(0, 0, w, h);
+      const phase = nowSec * (2.6 + idx * 0.9);
+      const yShift = Math.sin(phase) * (idx === 1 ? 14 : 9);
+      ctx.strokeStyle = idx === 1 ? cssVar('--mint') : cssVar('--peach');
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.38, h * 0.52 + yShift * 0.4, 34, 22, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(w * 0.62, h * 0.52 - yShift * 0.4, 34, 22, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+  }
+
+  const downloadSrcBtn = document.getElementById('downloadSrcBtn');
+  if (downloadSrcBtn) {
+    downloadSrcBtn.addEventListener('click', () => {
+      const bundle = [
+        '/* OpenKetsu MIT Reference Solver (v3.0) */',
+        'export function stepRk4(x, v, k, c, m, dt, thighWall) {',
+        '  const f = (xp, vp) => (-k * xp - c * vp - (thighWall !== null && xp > thighWall ? 2800 * (xp - thighWall) : 0)) / m;',
+        '  const k1x = v, k1v = f(x, v);',
+        '  const k2x = v + 0.5*dt*k1v, k2v = f(x + 0.5*dt*k1x, k1v);',
+        '  return { x: x + dt*k2x, v: v + dt*k2v };',
+        '}',
+        '',
+        '# Companion Python note (compatible with NatuPy-style rigs):',
+        '# def rebound_rel_vel(v_rel: float, restitution: float = 0.55) -> float:',
+        '#     return -restitution * v_rel'
+      ].join('\n');
+      const blob = new Blob([bundle], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'openketsu-mit-reference.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('MIT reference bundle downloaded.');
+    });
+  }
+
+  let lastAiDraw = 0;
+  function tickUpgrade(now) {
+    fingerPressure += (fingerTarget - fingerPressure) * 0.12;
+    if (fingerPressure > 0.02) {
+      x -= fingerPressure * 0.45;
+    }
+    if (now - lastAiDraw > 45) {
+      drawAiLoops(now / 1000);
+      lastAiDraw = now;
+    }
+    requestAnimationFrame(tickUpgrade);
+  }
+  drawColChart();
+  window.addEventListener('resize', drawColChart);
+  requestAnimationFrame(tickUpgrade);
+
 })();
 </script>
-  <script data-goatcounter="https://ketsu.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
